@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/ic_gearsense_foreground_1796327678350"
+        android:drawable="@drawable/ic_gearsense_app_icon"
         android:gravity="center" />
 </layer-list>
