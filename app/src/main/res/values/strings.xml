@@ -17,6 +17,12 @@
     <string name="dashboard_header_title">Moduły diagnostyczne</string>
     <string name="dashboard_header_subtitle">%1$d kategorii diagnostycznych i testów</string>
     <string name="dashboard_badge_offline">Offline</string>
+    <string name="dashboard_search_placeholder">Szukaj kategorii lub parametru (np. Vulkan, RAM, AV1)…</string>
+    <string name="dashboard_search_match_hint">Zawiera: %1$s</string>
+    <string name="dashboard_search_results_count">Znaleziono: %1$d</string>
+    <string name="dashboard_search_empty_title">Brak pasujących modułów</string>
+    <string name="dashboard_search_empty_desc">Nie znaleziono kategorii ani parametru dla frazy „%1$s”. Spróbuj np. Vulkan, NFC, RAM, AV1 lub 5G.</string>
+    <string name="dashboard_search_clear_action">Wyczyść wyszukiwanie</string>
 
     <!-- 14 category titles -->
     <string name="section_system_title">System</string>
