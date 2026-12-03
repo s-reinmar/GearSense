@@ -318,6 +318,31 @@
     <string name="devices_module_usb_otg">USB OTG (Host)</string>
     <string name="devices_module_usb_otg_desc">Możliwość podłączania pendrive’ów i peryferiów USB.</string>
 
+    <!-- Apps screen -->
+    <string name="apps_filter_user">Użytkownika (%1$d)</string>
+    <string name="apps_filter_system">Systemowe (%1$d)</string>
+    <string name="apps_search_placeholder">Szukaj po nazwie lub pakiecie…</string>
+    <string name="cd_clear_search">Wyczyść wyszukiwanie</string>
+    <string name="apps_meta_version_updated">Wersja: %1$s · Aktualizacja: %2$s</string>
+    <string name="apps_badge_target_sdk">API %1$d</string>
+    <string name="apps_empty_title">Brak wyników</string>
+    <string name="apps_empty_desc">Nie znaleziono aplikacji pasujących do wybranych filtrów.</string>
+
+    <!-- Codecs screen -->
+    <string name="codecs_tab_video">Wideo (%1$d)</string>
+    <string name="codecs_tab_audio">Audio (%1$d)</string>
+    <string name="codecs_filter_decoders">Dekodery (%1$d)</string>
+    <string name="codecs_filter_encoders">Enkodery (%1$d)</string>
+    <string name="codecs_badge_hw">Sprzętowy (HW)</string>
+    <string name="codecs_badge_sw">Programowy (SW)</string>
+    <string name="codecs_summary_title">Podsumowanie kodeków</string>
+    <string name="codecs_summary_label">Dostępne w tym widoku</string>
+    <string name="codecs_summary_value">%1$d sprzętowych · %2$d programowych</string>
+    <string name="codecs_summary_desc">Kodeki sprzętowe (HW) odciążają CPU i oszczędzają baterię podczas odtwarzania lub nagrywania.</string>
+    <string name="codecs_desc_mime">MIME: %1$s</string>
+    <string name="codecs_empty_title">Brak kodeków</string>
+    <string name="codecs_empty_desc">Nie wykryto kodeków dla wybranej kategorii i kierunku.</string>
+
     <!-- About screen -->
     <string name="about_motto">Zero reklam / Zero trackerów</string>
     <string name="about_tagline">Przejrzysta diagnostyka sprzętu i systemu Android</string>

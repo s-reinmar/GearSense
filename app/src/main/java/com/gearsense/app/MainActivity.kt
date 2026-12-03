@@ -39,7 +39,9 @@ import com.gearsense.app.ui.navigation.ROUTE_DASHBOARD
 import com.gearsense.app.ui.navigation.Screen
 import com.gearsense.app.ui.screens.AboutScreen
 import com.gearsense.app.ui.screens.AndroidScreen
+import com.gearsense.app.ui.screens.AppsScreen
 import com.gearsense.app.ui.screens.BatteryScreen
+import com.gearsense.app.ui.screens.CodecsScreen
 import com.gearsense.app.ui.screens.CpuScreen
 import com.gearsense.app.ui.screens.DashboardScreen
 import com.gearsense.app.ui.screens.DevicesScreen
@@ -151,6 +153,8 @@ private fun GearSenseApp() {
             Screen.DEVICES -> DevicesScreen(onValueCopied = handleValueCopied)
             Screen.THERMAL -> ThermalScreen(onValueCopied = handleValueCopied)
             Screen.SENSORS -> SensorsScreen(onValueCopied = handleValueCopied)
+            Screen.APPS -> AppsScreen(onValueCopied = handleValueCopied)
+            Screen.CODECS -> CodecsScreen(onValueCopied = handleValueCopied)
             Screen.ABOUT -> AboutScreen(onValueCopied = handleValueCopied)
             else -> PlaceholderScreen(
               screen = screen,
