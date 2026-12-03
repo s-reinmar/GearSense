@@ -6,6 +6,8 @@
     <string name="cd_copy_value">Kopiuj wartość do schowka</string>
     <string name="cd_gearsense_emblem">Ikona aplikacji GearSense</string>
     <string name="copied_to_clipboard">Skopiowano: %1$s</string>
+    <string name="value_unknown">Nieznane</string>
+    <string name="badge_live">LIVE</string>
 
     <!-- Dashboard -->
     <string name="dashboard_header_title">Moduły diagnostyczne</string>
@@ -30,7 +32,7 @@
 
     <!-- 14 category descriptions -->
     <string name="section_system_desc">Model, płyta główna i pamięć RAM</string>
-    <string name="section_processor_desc">Architektura CPU, rdzenie i GPU</string>
+    <string name="section_processor_desc">Architektura CPU, rdzenie i taktowanie</string>
     <string name="section_display_desc">Rozdzielczość, DPI i odświeżanie</string>
     <string name="section_network_desc">Wi-Fi, sieć komórkowa i IP</string>
     <string name="section_battery_desc">Stan ogniwa, napięcie i ładowanie</string>
@@ -43,6 +45,64 @@
     <string name="section_directories_desc">Ścieżki pamięci i montowania</string>
     <string name="section_system_files_desc">Właściwości systemu i /proc</string>
     <string name="section_about_desc">Wersja aplikacji i prywatność</string>
+
+    <!-- System screen -->
+    <string name="system_card_device">Urządzenie</string>
+    <string name="system_label_model">Model</string>
+    <string name="system_label_manufacturer">Producent</string>
+    <string name="system_label_codename">Nazwa kodowa urządzenia</string>
+    <string name="system_desc_codename">Wewnętrzny identyfikator wariantu sprzętowego (Build.DEVICE).</string>
+    <string name="system_label_board">Płyta główna</string>
+    <string name="system_desc_board">Oznaczenie platformy bazowej płyty (Build.BOARD).</string>
+    <string name="system_label_hardware">Platforma sprzętowa</string>
+    <string name="system_card_ram">Pamięć RAM</string>
+    <string name="system_ram_usage_label">Wykorzystanie pamięci operacyjnej</string>
+    <string name="system_ram_used_of_total">Używane: %1$s z %2$s (%3$d%%)</string>
+    <string name="system_ram_available_short">Wolne: %1$s</string>
+    <string name="system_label_ram_total">Pamięć całkowita</string>
+    <string name="system_label_ram_used">Pamięć używana</string>
+    <string name="system_label_ram_available">Pamięć dostępna</string>
+    <string name="system_desc_ram_available">Pamięć gotowa do przydzielenia nowym aplikacjom bez zamykania procesów.</string>
+    <string name="system_ram_status_optimal">Optymalne</string>
+    <string name="system_ram_status_high">Wysokie</string>
+    <string name="system_ram_status_low">Mało pamięci</string>
+    <string name="system_card_uptime">Czas działania systemu</string>
+    <string name="system_label_uptime">Uptime od uruchomienia</string>
+    <string name="system_desc_uptime">Łączny czas pracy urządzenia od ostatniego restartu (wraz ze stanem uśpienia).</string>
+    <string name="system_badge_active">Aktywny</string>
+
+    <!-- CPU screen -->
+    <string name="cpu_card_overview">Architektura i układ</string>
+    <string name="cpu_label_architecture">Architektura procesora</string>
+    <string name="cpu_desc_architecture">Główny zestaw instrukcji wykonywany natywnie przez rdzenie CPU.</string>
+    <string name="cpu_label_abis">Wspierane ABI</string>
+    <string name="cpu_desc_abis_both">Obsługuje aplikacje 64-bitowe oraz starsze biblioteki 32-bitowe.</string>
+    <string name="cpu_desc_abis_64_only">Wyłącznie architektura 64-bitowa (wyższa wydajność i bezpieczeństwo).</string>
+    <string name="cpu_desc_abis_32_only">Architektura 32-bitowa.</string>
+    <string name="cpu_label_cores">Rdzenie fizyczne</string>
+    <string name="cpu_cores_value">%1$d (%2$s)</string>
+    <string name="cpu_desc_cores">Liczba rdzeni obliczeniowych wykrytych w systemie.</string>
+    <string name="cpu_badge_64bit">64-bit</string>
+    <string name="cpu_badge_32bit">32-bit</string>
+    <string name="cpu_card_procinfo">Szczegóły z /proc/cpuinfo</string>
+    <string name="cpu_label_soc">Układ / Sprzęt</string>
+    <string name="cpu_label_implementer">Projektant rdzeni</string>
+    <string name="cpu_label_features">Zestawy instrukcji</string>
+    <string name="cpu_label_proc_access">Odczyt /proc/cpuinfo</string>
+    <string name="cpu_proc_access_ok">Dostępny</string>
+    <string name="cpu_proc_access_restricted">Ograniczony przez Android</string>
+    <string name="cpu_proc_access_restricted_desc">Polityka bezpieczeństwa SELinux w tej wersji Androida ogranicza szczegółowe pola /proc/cpuinfo.</string>
+    <string name="cpu_card_live_freq">Taktowanie rdzeni na żywo</string>
+    <string name="cpu_live_badge">LIVE · 1,5 s</string>
+    <string name="cpu_core_title">Rdzeń %1$d</string>
+    <string name="cpu_core_offline">Uśpiony</string>
+    <string name="cpu_core_blocked">Zablokowane</string>
+    <string name="cpu_core_blocked_sub">Ograniczenie systemu</string>
+    <string name="cpu_core_range">%1$s – %2$s</string>
+    <string name="cpu_sysfs_restricted_label">Dostęp do częstotliwości (sysfs)</string>
+    <string name="cpu_sysfs_restricted_value">Częściowo lub całkowicie zablokowany</string>
+    <string name="cpu_sysfs_restricted_desc">Nowsze wersje Androida (SELinux) mogą blokować odczyt plików scaling_cur_freq dla zwykłych aplikacji bez roota.</string>
+    <string name="cpu_sysfs_restricted_badge">SELinux</string>
 
     <!-- About screen -->
     <string name="about_motto">Zero reklam / Zero trackerów</string>

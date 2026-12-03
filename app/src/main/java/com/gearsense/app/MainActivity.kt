@@ -38,8 +38,10 @@ import com.example.R
 import com.gearsense.app.ui.navigation.ROUTE_DASHBOARD
 import com.gearsense.app.ui.navigation.Screen
 import com.gearsense.app.ui.screens.AboutScreen
+import com.gearsense.app.ui.screens.CpuScreen
 import com.gearsense.app.ui.screens.DashboardScreen
 import com.gearsense.app.ui.screens.PlaceholderScreen
+import com.gearsense.app.ui.screens.SystemScreen
 import com.gearsense.app.ui.theme.GearSenseTheme
 import kotlinx.coroutines.launch
 
@@ -132,10 +134,11 @@ private fun GearSenseApp() {
 
       Screen.entries.forEach { screen ->
         composable(route = screen.route) {
-          if (screen == Screen.ABOUT) {
-            AboutScreen(onValueCopied = handleValueCopied)
-          } else {
-            PlaceholderScreen(
+          when (screen) {
+            Screen.SYSTEM -> SystemScreen(onValueCopied = handleValueCopied)
+            Screen.PROCESSOR -> CpuScreen(onValueCopied = handleValueCopied)
+            Screen.ABOUT -> AboutScreen(onValueCopied = handleValueCopied)
+            else -> PlaceholderScreen(
               screen = screen,
               onValueCopied = handleValueCopied,
             )
