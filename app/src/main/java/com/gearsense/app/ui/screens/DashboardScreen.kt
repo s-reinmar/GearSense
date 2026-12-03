@@ -148,6 +148,11 @@ class DashboardViewModel(
       badgeType = BadgeType.Good,
     )
 
+    map[Screen.STRESS_TEST] = TileLiveSummary(
+      text = context.getString(R.string.stress_dashboard_badge),
+      badgeType = BadgeType.Neutral,
+    )
+
     emit(map)
   }.flowOn(Dispatchers.IO)
 
@@ -219,6 +224,10 @@ class DashboardViewModel(
       Screen.HARDWARE_TESTS to TileLiveSummary(
         text = context.getString(R.string.hwtest_dashboard_badge),
         badgeType = BadgeType.Good,
+      ),
+      Screen.STRESS_TEST to TileLiveSummary(
+        text = context.getString(R.string.stress_dashboard_badge),
+        badgeType = BadgeType.Neutral,
       ),
     ),
   )
@@ -526,7 +535,7 @@ private fun CategoryTile(
   val (iconContainerColor, iconTintColor) = when (screen) {
     Screen.ABOUT ->
       MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
-    Screen.HARDWARE_TESTS ->
+    Screen.HARDWARE_TESTS, Screen.STRESS_TEST ->
       MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer
     else ->
       MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer

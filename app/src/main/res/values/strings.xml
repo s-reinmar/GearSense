@@ -39,6 +39,7 @@
     <string name="section_directories_title">Katalogi i pamięć</string>
     <string name="section_system_files_title">Pliki systemowe</string>
     <string name="section_hardware_tests_title">Testy sprzętu</string>
+    <string name="section_stress_test_title">Stress-Test CPU</string>
     <string name="section_about_title">O programie</string>
 
     <!-- 14 category descriptions -->
@@ -56,6 +57,7 @@
     <string name="section_directories_desc">Pamięć wewnętrzna, SD i ścieżki</string>
     <string name="section_system_files_desc">Build, getprop, JVM i środowisko</string>
     <string name="section_hardware_tests_desc">Piksele, multi-touch, stereo i wibracje</string>
+    <string name="section_stress_test_desc">Obciążenie rdzeni, throttling i termika</string>
     <string name="section_about_desc">Wersja aplikacji i prywatność</string>
 
     <!-- System screen -->
@@ -480,7 +482,7 @@
     <string name="settings_desc_dynamic_color_unsupported">Wymaga systemu Android 12 (API 31) lub nowszego.</string>
     <string name="settings_card_units">Jednostki pomiarowe</string>
     <string name="settings_label_temp_unit">Jednostka temperatury</string>
-    <string name="settings_desc_temp_unit">Stosowana natychmiast w sekcjach Bateria oraz Termika.</string>
+    <string name="settings_desc_temp_unit">Stosowana natychmiast w sekcjach Bateria, Termika i Stress-Test CPU.</string>
     <string name="settings_temp_celsius">°C (Celsjusz)</string>
     <string name="settings_temp_fahrenheit">°F (Fahrenheit)</string>
     <string name="settings_card_refresh">Odświeżanie na żywo</string>
@@ -490,4 +492,49 @@
     <string name="settings_interval_2s">2 s</string>
     <string name="settings_interval_5s">5 s</string>
     <string name="cpu_chart_avg_title_samples">Średnie taktowanie (60 próbek · co %1$d s)</string>
+
+    <!-- CPU & Thermal Stress-Test screen -->
+    <string name="stress_dashboard_badge">1–5 min</string>
+    <string name="stress_card_control_title">Sterowanie i bezpieczeństwo</string>
+    <string name="stress_status_idle">Gotowy</string>
+    <string name="stress_status_running_threads">LIVE · %1$d wątków</string>
+    <string name="stress_status_completed">Zakończono</string>
+    <string name="stress_status_stopped">Zatrzymano</string>
+    <string name="stress_status_safety_stop">Ochrona termiczna</string>
+    <string name="stress_status_background_stop">Przerwano w tle</string>
+    <string name="stress_safety_policy_note">Obciążenie %1$d wątków (SHA-256). Auto-stop powyżej %2$s lub przy statusie SEVERE / CRITICAL oraz po wyjściu z ekranu.</string>
+    <string name="stress_duration_label">Czas trwania testu</string>
+    <string name="stress_duration_minutes">%1$d min</string>
+    <string name="stress_action_start">Start testu</string>
+    <string name="stress_action_stop">Stop</string>
+    <string name="stress_safety_banner_title">Wyłącznik termiczny przerwał test</string>
+    <string name="stress_safety_reason_battery">Temperatura baterii osiągnęła %1$s i przekroczyła limit bezpieczeństwa (%2$s). Obciążenie CPU zostało natychmiast zatrzymane.</string>
+    <string name="stress_safety_reason_thermal">System Android zgłosił wysoki stan termiczny: %1$s. Obciążenie CPU zostało natychmiast zatrzymane w celu ochrony sprzętu.</string>
+    <string name="stress_bg_banner_title">Test zatrzymany automatycznie</string>
+    <string name="stress_bg_banner_desc">Opuszczono ekran lub zablokowano urządzenie — wszystkie korutyny obciążające zostały natychmiast anulowane.</string>
+    <string name="stress_tile_remaining">Czas do końca</string>
+    <string name="stress_tile_current_draw">Pobór prądu</string>
+    <string name="stress_tile_thermal_status">Status termiczny</string>
+    <string name="stress_chart_perf_title">Wydajność CPU (% szczytu)</string>
+    <string name="stress_chart_perf_unit_badge">kOps/s</string>
+    <string name="stress_chart_perf_desc">Spadek krzywej poniżej 100% pokazuje moment rozpoczęcia throttlingu termicznego.</string>
+    <string name="stress_chart_temp_title">Temperatura baterii w czasie</string>
+    <string name="stress_chart_temp_desc">Próg awaryjnego wyłączenia testu: %1$s.</string>
+    <string name="stress_summary_card_title">Podsumowanie testu</string>
+    <string name="stress_summary_badge_stability">Stabilność %1$s</string>
+    <string name="stress_summary_label_stability">Stabilność wydajności</string>
+    <string name="stress_summary_stability_desc_window">Stosunek średniej wydajności z ostatnich 30 s do wyniku szczytowego.</string>
+    <string name="stress_summary_stability_desc_min">Stosunek minimalnej wydajności do wyniku szczytowego (test krótszy niż 30 s).</string>
+    <string name="stress_stability_high">Wysoka</string>
+    <string name="stress_stability_moderate">Umiarkowana</string>
+    <string name="stress_stability_throttled">Throttling</string>
+    <string name="stress_summary_label_peak">Wynik szczytowy</string>
+    <string name="stress_summary_label_average">Wynik średni</string>
+    <string name="stress_summary_label_min">Wynik minimalny</string>
+    <string name="stress_summary_label_max_temp">Maksymalna temperatura baterii</string>
+    <string name="stress_summary_label_peak_current">Szczytowy pobór prądu</string>
+    <string name="stress_summary_copy_action">Kopiuj podsumowanie</string>
+    <string name="stress_summary_clipboard_label">Podsumowanie Stress-Testu GearSense</string>
+    <string name="stress_summary_copied_short">Podsumowanie testu</string>
+    <string name="stress_summary_copy_template">GearSense — Stress-Test CPU i Termiki\nUrządzenie: %1$s (%2$d wątków)\nCzas: %3$s / %4$s\nStabilność wydajności: %5$s\nWynik szczytowy: %6$s\nWynik średni: %7$s\nWynik minimalny: %8$s\nMaks. temp. baterii: %9$s\nSzczytowy pobór prądu: %10$s</string>
 </resources>

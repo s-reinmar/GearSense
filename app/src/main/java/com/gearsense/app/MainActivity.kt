@@ -68,6 +68,7 @@ import com.gearsense.app.ui.screens.NetworkScreen
 import com.gearsense.app.ui.screens.SensorsScreen
 import com.gearsense.app.ui.screens.SettingsScreen
 import com.gearsense.app.ui.screens.StorageScreen
+import com.gearsense.app.ui.screens.StressTestScreen
 import com.gearsense.app.ui.screens.SystemPropsScreen
 import com.gearsense.app.ui.screens.SystemScreen
 import com.gearsense.app.ui.screens.ThermalScreen
@@ -258,6 +259,7 @@ private fun GearSenseApp() {
             Screen.DIRECTORIES -> StorageScreen(onValueCopied = handleValueCopied)
             Screen.SYSTEM_FILES -> SystemPropsScreen(onValueCopied = handleValueCopied)
             Screen.HARDWARE_TESTS -> HardwareTestScreen()
+            Screen.STRESS_TEST -> StressTestScreen(onValueCopied = handleValueCopied)
             Screen.ABOUT -> AboutScreen(onValueCopied = handleValueCopied)
           }
         }
