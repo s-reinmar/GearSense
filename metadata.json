@@ -1,0 +1,6 @@
+{
+  "name": "GearSense",
+  "description": "Minimal Android starter project for GearSense built with Kotlin, Jetpack Compose, Material 3, and MVVM architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">GearSense</string>
+    <string name="status_ready">GearSense – gotowe</string>
+    <string name="cd_gearsense_emblem">Emblemat GearSense</string>
+</resources>
