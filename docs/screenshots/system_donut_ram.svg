@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" width="420" height="520" role="img" aria-label="GearSense wykres pierścieniowy DonutProgressChart dla pamięci RAM i pamięci wewnętrznej">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .top-title { font-size: 19px; font-weight: 600; fill: #E9EFF6; }
+      .sec-title { font-size: 15px; font-weight: 600; fill: #E9EFF6; }
+      .donut-big { font-size: 26px; font-weight: 700; fill: #E9EFF6; }
+      .donut-sub { font-size: 11.5px; fill: #9FB0C3; }
+      .lbl-sm { font-size: 11.5px; fill: #9FB0C3; }
+      .val-med { font-size: 14px; font-weight: 600; fill: #E9EFF6; }
+      .badge-good { font-size: 11px; font-weight: 600; fill: #B3EBFF; }
+    </style>
+  </defs>
+
+  <rect width="420" height="520" rx="28" fill="#101720"/>
+  <rect x="1" y="1" width="418" height="518" rx="27" fill="none" stroke="#283444" stroke-width="1.5"/>
+
+  <path d="M36 38 L24 38 M24 38 L30 32 M24 38 L30 44" stroke="#E9EFF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="54" y="44" class="font top-title">System · Pamięć RAM</text>
+
+  <!-- RAM Donut Card -->
+  <rect x="16" y="68" width="388" height="224" rx="20" fill="#151E2A" stroke="#2A3647"/>
+  <text x="32" y="98" class="font sec-title">Pamięć operacyjna (RAM)</text>
+  <rect x="304" y="81" width="84" height="24" rx="12" fill="#004E5F"/>
+  <text x="346" y="97" class="font badge-good" text-anchor="middle">Optymalne</text>
+  <line x1="32" y1="114" x2="388" y2="114" stroke="#2A3647"/>
+
+  <!-- DonutProgressChart (62%) -->
+  <!-- Radius = 60, Circumference = 377, 62% = 233.7 -->
+  <circle cx="116" cy="202" r="60" fill="none" stroke="#253141" stroke-width="14"/>
+  <circle cx="116" cy="202" r="60" fill="none" stroke="#6DD3F2" stroke-opacity="0.2" stroke-width="20" stroke-dasharray="234 377" stroke-linecap="round" transform="rotate(-90 116 202)"/>
+  <circle cx="116" cy="202" r="60" fill="none" stroke="#6DD3F2" stroke-width="14" stroke-dasharray="234 377" stroke-linecap="round" transform="rotate(-90 116 202)"/>
+  <text x="116" y="200" class="font donut-big" text-anchor="middle">62%</text>
+  <text x="116" y="218" class="font donut-sub" text-anchor="middle">pamięci RAM</text>
+
+  <!-- Right Side Specs -->
+  <text x="206" y="158" class="font lbl-sm">Pamięć całkowita</text>
+  <text x="206" y="176" class="font val-med">12,00 GB</text>
+  <text x="206" y="206" class="font lbl-sm">Pamięć używana</text>
+  <text x="206" y="224" class="font val-med">7,44 GB</text>
+  <text x="206" y="254" class="font lbl-sm">Pamięć dostępna</text>
+  <text x="206" y="272" class="font val-med">4,56 GB</text>
+
+  <!-- Storage Donut Card -->
+  <rect x="16" y="308" width="388" height="196" rx="20" fill="#151E2A" stroke="#2A3647"/>
+  <text x="32" y="338" class="font sec-title">Pamięć wewnętrzna (StatFs)</text>
+  <rect x="304" y="321" width="84" height="24" rx="12" fill="#324052"/>
+  <text x="346" y="337" class="font badge-good" text-anchor="middle">Wysokie</text>
+  <line x1="32" y1="354" x2="388" y2="354" stroke="#2A3647"/>
+
+  <!-- Donut 74% (279 of 377) -->
+  <circle cx="116" cy="430" r="54" fill="none" stroke="#253141" stroke-width="13"/>
+  <circle cx="116" cy="430" r="54" fill="none" stroke="#FFB68D" stroke-opacity="0.2" stroke-width="19" stroke-dasharray="251 339" stroke-linecap="round" transform="rotate(-90 116 430)"/>
+  <circle cx="116" cy="430" r="54" fill="none" stroke="#FFB68D" stroke-width="13" stroke-dasharray="251 339" stroke-linecap="round" transform="rotate(-90 116 430)"/>
+  <text x="116" y="428" class="font donut-big" text-anchor="middle">74%</text>
+  <text x="116" y="446" class="font donut-sub" text-anchor="middle">zajęte</text>
+
+  <text x="206" y="392" class="font lbl-sm">Pojemność całkowita</text>
+  <text x="206" y="410" class="font val-med">256,00 GB</text>
+  <text x="206" y="438" class="font lbl-sm">Zajęte / Wolne</text>
+  <text x="206" y="456" class="font val-med">189,4 GB · 66,6 GB wolne</text>
+  <text x="206" y="482" class="font lbl-sm">Ścieżki: DCIM, Pobrane, Cache</text>
+</svg>

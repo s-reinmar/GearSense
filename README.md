@@ -1,130 +1,78 @@
 # GearSense
 
-Minimalistyczna, w pełni lokalna aplikacja diagnostyczna dla systemu Android napisana w **Kotlinie** z użyciem **Jetpack Compose** i **Material Design 3** (tryb jasny, ciemny oraz Dynamic Color).
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Android API](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%E2%80%9335)-3DDC84.svg)](#uruchamianie-i-budowanie)
+[![CI](https://img.shields.io/badge/GitHub%20Actions-Android%20CI-2088FF.svg)](#ci-github-actions)
 
-**Zero reklam · Zero trackerów · 100% offline**
+**GearSense** to lekka, w pełni lokalna aplikacja diagnostyczna i testowa dla systemu Android, napisana w **Kotlinie** z użyciem **Jetpack Compose** i **Material Design 3** (motyw systemowy, jasny, ciemny, **AMOLED `#000000`** oraz Dynamic Color).
 
----
-
-## Najważniejsze możliwości (MVP)
-
-- **Dashboard z żywymi podsumowaniami** — dwukolumnowa siatka 14 modułów z bieżącymi wskaźnikami na kafelkach (m.in. zajętość RAM, poziom i ładowanie baterii, status termiczny, pamięć wewnętrzna, odświeżanie ekranu, stan sieci).
-- **Eksport raportu Markdown** — przycisk **Eksportuj raport** w górnym pasku Dashboardu generuje kompletny raport ze wszystkich sekcji w tle (`Dispatchers.IO`) i otwiera systemowe okno udostępniania (`Intent.ACTION_SEND`).
-- **Kopiowanie jednym kliknięciem** — każdy wiersz informacyjny i kafelek metryki kopiuje wartość do schowka.
-- **Odporność na ograniczenia Androida (SELinux)** — brak dostępu do chronionych plików `/proc` lub `/sys` nie powoduje awarii aplikacji, lecz wyświetla czytelny komunikat *„Ograniczone przez system Android”*.
+**Zero reklam · Zero trackerów · 100% offline · Bez ciężkich zewnętrznych bibliotek**
 
 ---
 
-## Zaimplementowane moduły (14/14)
+## Migawki z aplikacji
 
-| # | Sekcja | Zakres danych |
-|---|--------|---------------|
-| 1 | **System** | Model, producent, nazwa kodowa (`Build.DEVICE`), płyta główna, pamięć RAM (`ActivityManager.MemoryInfo` z paskiem postępu i wartościami w GB) oraz czas działania systemu (Uptime). |
-| 2 | **Procesor** | Architektura CPU, wspierane ABI, liczba rdzeni fizycznych, bezpieczny odczyt `/proc/cpuinfo` i `sysfs` oraz podgląd taktowania rdzeni na żywo (odświeżanie co 1,5 s przez `Flow`). |
-| 3 | **Wyświetlacz** | Fizyczna rozdzielczość w px, proporcje, wyliczona przekątna w calach, zagęszczenie DPI + klasa (`xxhdpi` itd.), aktualne odświeżanie (Hz), lista trybów `Display.Mode`, HDR10, Dolby Vision oraz Wide Color Gamut. |
-| 4 | **Sieć** | `ConnectivityManager` i `NetworkCapabilities`: Wi-Fi (status, pasmo 2.4/5/6 GHz, prędkość linku, lokalny adres IP, opcjonalne SSID na żądanie) oraz sieć komórkowa (operator, 5G/LTE/3G/2G, roaming). |
-| 5 | **Bateria** | Reaktywny nasłuch `ACTION_BATTERY_CHANGED` przez `callbackFlow`: poziom %, status, źródło zasilania (AC / USB / Bezprzewodowe), kondycja, technologia, temperatura (°C), napięcie (V) i bieżący prąd w mA (`BATTERY_PROPERTY_CURRENT_NOW`). |
-| 6 | **Android** | Wersja systemu, poziom API, data poprawki bezpieczeństwa (Security Patch), Project Treble, Seamless Updates (A/B), wersja Google Play Services, szyfrowanie pamięci, strefa czasowa, język oraz status opcji programistycznych i debugowania USB (ADB). |
-| 7 | **Urządzenia** | GPU (renderer, producent, OpenGL ES, Vulkan), aparaty (`CameraManager`: Tył/Przód, rozdzielczość w MP, przysłony, ogniskowe, poziom wsparcia Camera2) oraz moduły sprzętowe (NFC, Bluetooth LE, Biometria, eSIM, GPS, USB OTG). |
-| 8 | **Termika** | Status termiczny z `PowerManager.getCurrentThermalStatus()` (Android 10+) z polskimi etykietami (*Optymalna*, *Lekkie nagrzanie*, *Throttling* itd.) oraz bezpieczny odczyt stref termicznych z mapowaniem nazw (Procesor, GPU, Bateria, Obudowa). |
-| 9 | **Czujniki** | Lista czujników z `SensorManager` pogrupowana na **Ruch**, **Pozycja** i **Środowisko** z nazwą, producentem, poborem prądu (mA) i odczytem na żywo (`lx`, `hPa`, `m/s²`, `µT`). Nasłuchiwanie jest rejestrowane wyłącznie w stanie `Lifecycle.State.RESUMED`. |
-| 10 | **Aplikacje** | Lista zainstalowanych aplikacji (`PackageManager`) z filtrami **Użytkownika / Systemowe**, wyszukiwarką po nazwie lub pakiecie, leniwie ładowanymi ikonami, wersją, datą aktualizacji oraz ostrzeżeniem `Warning` dla `Target SDK < 30`. |
-| 11 | **Kodeki** | Lista kodeków z `MediaCodecList` z podziałem na **Wideo / Audio** oraz **Dekodery / Enkodery**, tłumaczeniem MIME na czytelne nazwy (np. `video/hevc` → `H.265 (HEVC)`, `video/av01` → `AV1`) i oznaczeniem **Sprzętowy (HW)** vs **Programowy (SW)**. |
-| 12 | **Katalogi i pamięć** | Użycie przestrzeni (`StatFs`) dla pamięci wewnętrznej, karty SD (jeśli obecna) i partycji systemowej z paskami postępu w GB oraz rozwijana sekcja **Ścieżki systemowe** z kopiowaniem ścieżek. |
-| 13 | **Pliki systemowe** | Bezpieczny, pogrupowany podgląd właściwości `Build` / `getprop` (bez roota), właściwości JVM oraz zmiennych środowiskowych (`System.getenv()`) z wyszukiwarką i filtrami. |
-| 14 | **O programie** | Nazwa aplikacji, wersja, identyfikator pakietu oraz deklaracja prywatności (*Zero reklam / Zero trackerów*). |
+| Dashboard i wyszukiwarka | Wykres CPU na żywo | Stress-Test CPU i Termiki |
+| :---: | :---: | :---: |
+| ![Dashboard i wyszukiwarka](docs/screenshots/dashboard_search.svg) | ![Wykres CPU na żywo](docs/screenshots/cpu_live_chart.svg) | ![Stress-Test CPU i Termiki](docs/screenshots/stress_test.svg) |
+
+> Więcej zrzutów ekranu (m.in. wykresy 3-osiowe czujników, testy multi-touch/stereo oraz wykresy pierścieniowe RAM i pamięci) oraz kompletny opis modułów znajdziesz w dokumencie **[FEATURES.md](FEATURES.md)**.
 
 ---
 
-## Stos technologiczny i wymagania
+## Najważniejsze funkcje (skrót)
 
-- **Język:** Kotlin
-- **UI:** Jetpack Compose + Material Design 3 (Dark / Light + Dynamic Color)
-- **Architektura:** MVVM (`ViewModel`, `StateFlow`, `collectAsStateWithLifecycle`, warstwa repozytoriów w `data/`)
-- **Nawigacja:** `androidx.navigation:navigation-compose`
-- **Ikony:** `androidx.compose.material:material-icons-extended`
-- **Asynchroniczność:** Kotlin Coroutines & Flow (`Dispatchers.IO`, `callbackFlow`)
-- **Konfiguracja SDK:** `minSdk = 26` (Android 8.0), `targetSdk = 35` (Android 15)
-- **System budowania:** Gradle Kotlin DSL (`build.gradle.kts`) z Version Catalog (`gradle/libs.versions.toml`)
-- **Lekki zestaw zależności:** celowo bez Hilt, Koin, Room i ciężkich bibliotek zewnętrznych.
+Pełna dokumentacja funkcjonalna znajduje się w **[FEATURES.md](FEATURES.md)**. Najważniejsze elementy projektu:
 
----
-
-## Struktura projektu
-
-```text
-app/src/main/java/com/gearsense/app/
-├── MainActivity.kt                  # Scaffold, TopAppBar, NavHost, eksport raportu
-├── data/
-│   ├── AndroidSystemRepository.kt   # Wersja OS, Security Patch, Treble, A/B, GMS, ADB
-│   ├── AppsRepository.kt            # Lista pakietów i cache ikon
-│   ├── BatteryRepository.kt         # callbackFlow na ACTION_BATTERY_CHANGED + prąd mA
-│   ├── CodecsRepository.kt          # MediaCodecList, mapowanie MIME, HW/SW
-│   ├── CpuRepository.kt             # Architektura, /proc/cpuinfo, live sysfs cpufreq
-│   ├── DeviceReportGenerator.kt     # Generator raportu Markdown ze wszystkich sekcji
-│   ├── DevicesRepository.kt         # EGL14/OpenGL ES, Vulkan, Camera2, cechy sprzętowe
-│   ├── DisplayRepository.kt         # Rozdzielczość, przekątna, DPI, Display.Mode, HDR
-│   ├── NetworkRepository.kt         # ConnectivityManager, Wi-Fi, sieć komórkowa
-│   ├── SensorsRepository.kt         # SensorManager z grupowaniem i live odczytami
-│   ├── StorageRepository.kt         # StatFs (wewnętrzna, SD, system) i ścieżki
-│   ├── SystemPropsRepository.kt     # Build, bezpieczne getprop, JVM, getenv
-│   ├── SystemRepository.kt          # Build, ActivityManager.MemoryInfo, Uptime
-│   └── ThermalRepository.kt         # PowerManager thermal status + strefy /sys/class/thermal
-└── ui/
-    ├── components/
-    │   └── CommonComponents.kt      # MetricSectionCard, ReadableInfoRow, StatusBadge,
-    │                                # MetricProgressRow, LiveMetricTileGrid
-    ├── navigation/
-    │   └── Screen.kt                # Enum 14 sekcji i trasy nawigacji
-    ├── screens/
-    │   ├── DashboardScreen.kt       # Siatka 14 kafelków z żywymi podsumowaniami
-    │   ├── SystemScreen.kt
-    │   ├── CpuScreen.kt
-    │   ├── DisplayScreen.kt
-    │   ├── NetworkScreen.kt
-    │   ├── BatteryScreen.kt
-    │   ├── AndroidScreen.kt
-    │   ├── DevicesScreen.kt
-    │   ├── ThermalScreen.kt
-    │   ├── SensorsScreen.kt
-    │   ├── AppsScreen.kt
-    │   ├── CodecsScreen.kt
-    │   ├── StorageScreen.kt
-    │   ├── SystemPropsScreen.kt
-    │   └── AboutScreen.kt
-    └── theme/
-        ├── Color.kt
-        ├── Theme.kt
-        └── Type.kt
-```
+- **16 modułów diagnostycznych i testowych** — System, Procesor, Wyświetlacz, Sieć, Bateria, Android, Urządzenia, Termika, Czujniki, Aplikacje, Kodeki, Katalogi i pamięć, Pliki systemowe, Testy sprzętu, Stress-Test CPU oraz O programie.
+- **Natywne wykresy na `Canvas` (bez zewnętrznych bibliotek)** — pierścieniowe (`DonutProgressChart` dla RAM i pamięci), liniowe na żywo (`LiveLineChart` dla CPU, prądu baterii i stress-testu) oraz 3-osiowe (`MultiAxisLiveChart` X/Y/Z dla czujników).
+- **Wyszukiwarka na Dashboardzie** — natychmiastowe filtrowanie bez uwzględniania polskich znaków po nazwach modułów i statycznym indeksie parametrów (np. `Vulkan`, `AV1`, `5G`, `NFC`, `getprop`, `440 Hz`) z podpowiedzią dopasowanych słów kluczowych.
+- **Interaktywne testy sprzętu** — pełnoekranowy test martwych pikseli (6 kolorów), tablica Multi-Touch, generator stereo 440 Hz (`AudioTrack`) oraz test silnika wibracji (Android 8–15).
+- **Bezpieczny Stress-Test CPU i Termiki** — wielowątkowe obciążenie SHA-256 z automatycznym wyłącznikiem termicznym (> 46 °C lub `SEVERE`/`CRITICAL`), zatrzymaniem w tle (`RESUMED`) oraz raportem stabilności.
+- **Ustawienia bez restartu aplikacji** — wybór motywu (w tym czysta czerń AMOLED), Material You, jednostek temperatury (`°C`/`°F`) i interwału odświeżania (`1 s` / `2 s` / `5 s`).
+- **Eksport raportu Markdown** — jednym kliknięciem generuje raport diagnostyczny ze wszystkich sekcji i otwiera systemowe udostępnianie (`Intent.ACTION_SEND`).
 
 ---
 
-## Uprawnienia
+## Uruchamianie i budowanie
 
-Aplikacja minimalizuje zakres uprawnień i nie wymusza zgód przy uruchomieniu:
+### Wymagania
+- **JDK 17** (np. Eclipse Temurin)
+- **Android SDK** (`minSdk = 26`, `targetSdk = 35`)
+- Android Studio (Koala / Ladybug lub nowsze) lub wiersz poleceń z Gradle Wrapperem
 
-- `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` — podstawowy stan połączeń i parametrów sieci.
-- `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` — **wyłącznie na żądanie użytkownika** po kliknięciu przycisku *„Pokaż nazwę sieci (wymaga uprawnienia)”* w sekcji Sieć.
-- `READ_PHONE_STATE` — **wyłącznie na żądanie użytkownika** do odczytu szczegółowego typu sieci komórkowej (5G/LTE/3G) na Androidzie 11+.
-- `QUERY_ALL_PACKAGES` oraz `<queries>` dla `com.google.android.gms` — odczyt listy zainstalowanych aplikacji w module **Aplikacje** oraz wersji Google Play Services w module **Android**.
-
----
-
-## Budowanie i testy
+### Komendy budowania
 
 ```bash
-# Zbudowanie wersji debug
-gradle :app:assembleDebug
+# 1. Zbudowanie wersji debug (APK)
+./gradlew :app:assembleDebug
 
-# Uruchomienie testów jednostkowych i Robolectric
-gradle :app:testDebugUnitTest
+# 2. Uruchomienie testów jednostkowych i Robolectric (bez emulatora)
+./gradlew :app:testDebugUnitTest
+
+# 3. Zbudowanie zoptymalizowanej wersji Release (R8 minify + shrinkResources)
+./gradlew :app:assembleRelease
 ```
+
+> Pliki kluczy (`*.jks`, `*.keystore`, `keystore.properties`) są zablokowane w `.gitignore` — konfiguracja Release w `app/build.gradle.kts` bezpiecznie obsługuje brak lokalnego klucza na środowiskach CI, a reguły `app/proguard-rules.pro` chronią modele raportu i wywołania `SystemProperties`.
+
+---
+
+## CI (GitHub Actions)
+
+Projekt zawiera gotowy workflow **[.github/workflows/android-ci.yml](.github/workflows/android-ci.yml)**:
+
+- **Wyzwalacze:** każdy `push` oraz `pull_request` do gałęzi `main`.
+- **Środowisko:** `ubuntu-latest`, **JDK 17 (Temurin)**, cache zależności przez `gradle/actions/setup-gradle@v4`.
+- **Zadanie:** uruchamia `./gradlew assembleDebug` i publikuje gotowy plik APK jako artefakt **`gearsense-debug-apk`** do pobrania w zakładce *Actions* (retencja: 14 dni).
 
 ---
 
 ## Licencja
 
-Projekt jest chroniony licencją **GNU General Public License v3.0 (GPL-3.0-or-later)** — szczegóły w pliku [LICENSE](LICENSE) oraz w oficjalnej treści licencji [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.html). Wszelkie modyfikacje i dystrybucje pochodne muszą zachować licencję GPLv3 oraz udostępniać kod źródłowy.
+Projekt jest udostępniany na licencji **GNU General Public License v3.0 (`GPL-3.0-or-later`)**.
+
+- Szczegóły znajdują się w pliku **[LICENSE](LICENSE)** oraz w oficjalnej treści licencji [GNU GPLv3 (FSF)](https://www.gnu.org/licenses/gpl-3.0.html).
+- Wszelkie modyfikacje i dystrybucje pochodne muszą zachować licencję GPLv3 oraz udostępniać odpowiedni kod źródłowy (copyleft).
 
 Copyright (c) 2026 by s-reinmar

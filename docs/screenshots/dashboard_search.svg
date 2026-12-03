@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 760" width="420" height="760" role="img" aria-label="GearSense Dashboard i wyszukiwarka kategorii">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #E9EFF6; }
+      .h2 { font-size: 15px; font-weight: 600; fill: #E9EFF6; }
+      .card-title { font-size: 15px; font-weight: 600; fill: #E9EFF6; }
+      .card-desc { font-size: 11.5px; fill: #9FB0C3; }
+      .badge-good { font-size: 11px; font-weight: 600; fill: #B3EBFF; }
+      .badge-neutral { font-size: 11px; font-weight: 600; fill: #DCE4F0; }
+      .badge-warn { font-size: 11px; font-weight: 600; fill: #FFDAD6; }
+      .hint-text { font-size: 11px; font-weight: 600; fill: #DCE4F0; }
+      .btn-text { font-size: 12.5px; font-weight: 600; fill: #FFB68D; }
+      .search-text { font-size: 14px; fill: #E9EFF6; }
+      .sub-muted { font-size: 12px; fill: #9FB0C3; }
+    </style>
+  </defs>
+
+  <!-- AMOLED Pure Black Background -->
+  <rect width="420" height="760" rx="28" fill="#000000"/>
+  <rect x="1" y="1" width="418" height="758" rx="27" fill="none" stroke="#242C36" stroke-width="1.5"/>
+
+  <!-- TopAppBar -->
+  <text x="22" y="44" class="font title">GearSense</text>
+  <!-- Export Report Button -->
+  <rect x="208" y="21" width="146" height="34" rx="17" fill="#14181F" stroke="#2A3340" stroke-width="1"/>
+  <path d="M224 38 L224 31 L230 31 M229 31 L222 38" stroke="#FFB68D" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <circle cx="224" cy="40" r="2" fill="#FFB68D"/>
+  <text x="237" y="42" class="font btn-text">Eksportuj raport</text>
+  <!-- Settings Gear -->
+  <circle cx="382" cy="38" r="17" fill="#14181F" stroke="#2A3340" stroke-width="1"/>
+  <circle cx="382" cy="38" r="4.5" fill="none" stroke="#E9EFF6" stroke-width="1.8"/>
+  <path d="M382 29 v2.5 M382 44.5 v2.5 M373 38 h2.5 M388.5 38 h2.5 M375.5 31.5 l1.8 1.8 M386.7 42.7 l1.8 1.8 M388.5 31.5 l-1.8 1.8 M377.3 42.7 l-1.8 1.8" stroke="#E9EFF6" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- SearchBar -->
+  <rect x="18" y="68" width="384" height="48" rx="24" fill="#10151C" stroke="#FFB68D" stroke-width="1.5"/>
+  <circle cx="42" cy="92" r="6.5" fill="none" stroke="#9FB0C3" stroke-width="2"/>
+  <line x1="47" y1="97" x2="52" y2="102" stroke="#9FB0C3" stroke-width="2" stroke-linecap="round"/>
+  <text x="64" y="97" class="font search-text">Vulkan</text>
+  <rect x="109" y="81" width="1.8" height="20" fill="#FFB68D"/>
+  <!-- Clear X button -->
+  <circle cx="378" cy="92" r="12" fill="#1E2631"/>
+  <path d="M374 88 L382 96 M382 88 L374 96" stroke="#E9EFF6" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Dashboard Header -->
+  <text x="22" y="142" class="font h2">Moduły diagnostyczne</text>
+  <text x="22" y="159" class="font sub-muted">16 kategorii · aktywne filtrowanie indeksu</text>
+  <rect x="336" y="130" width="66" height="24" rx="12" fill="#004E5F"/>
+  <text x="351" y="146" class="font badge-good">Offline</text>
+
+  <!-- Row 1 Left: Urządzenia (Search match with hint pill) -->
+  <rect x="18" y="176" width="186" height="136" rx="20" fill="#10151C" stroke="#FFB68D" stroke-width="1.2"/>
+  <rect x="32" y="190" width="40" height="40" rx="12" fill="#833300"/>
+  <rect x="44" y="202" width="16" height="16" rx="3" fill="none" stroke="#FFDBC9" stroke-width="1.8"/>
+  <circle cx="52" cy="210" r="3" fill="#FFDBC9"/>
+  <rect x="130" y="194" width="60" height="22" rx="11" fill="#004E5F"/>
+  <text x="142" y="209" class="font badge-good">Vulkan</text>
+  <text x="32" y="264" class="font card-title">Urządzenia</text>
+  <text x="32" y="282" class="font card-desc">GPU, aparaty, NFC,</text>
+  <text x="32" y="297" class="font card-desc">Bluetooth LE i USB OTG</text>
+  <!-- Match Hint Pill -->
+  <rect x="18" y="318" width="186" height="28" rx="11" fill="#2A3646"/>
+  <text x="30" y="336" class="font hint-text">Zawiera: Vulkan, GPU, NFC</text>
+
+  <!-- Row 1 Right: System -->
+  <rect x="216" y="176" width="186" height="136" rx="20" fill="#10151C" stroke="#242E3B" stroke-width="1"/>
+  <rect x="230" y="190" width="40" height="40" rx="12" fill="#833300"/>
+  <rect x="244" y="199" width="12" height="22" rx="2.5" fill="none" stroke="#FFDBC9" stroke-width="1.8"/>
+  <rect x="314" y="194" width="74" height="22" rx="11" fill="#004E5F"/>
+  <text x="325" y="209" class="font badge-good">RAM 58%</text>
+  <text x="230" y="264" class="font card-title">System</text>
+  <text x="230" y="282" class="font card-desc">Model, płyta główna</text>
+  <text x="230" y="297" class="font card-desc">i pamięć RAM (Donut)</text>
+
+  <!-- Row 2 Left: Procesor -->
+  <rect x="18" y="360" width="186" height="136" rx="20" fill="#10151C" stroke="#242E3B" stroke-width="1"/>
+  <rect x="32" y="374" width="40" height="40" rx="12" fill="#833300"/>
+  <rect x="43" y="385" width="18" height="18" rx="3" fill="none" stroke="#FFDBC9" stroke-width="1.8"/>
+  <rect x="116" y="378" width="74" height="22" rx="11" fill="#324052"/>
+  <text x="128" y="393" class="font badge-neutral">8 rdzeni</text>
+  <text x="32" y="448" class="font card-title">Procesor</text>
+  <text x="32" y="466" class="font card-desc">Architektura CPU, rdzenie</text>
+  <text x="32" y="481" class="font card-desc">i wykres taktowania MHz</text>
+
+  <!-- Row 2 Right: Bateria -->
+  <rect x="216" y="360" width="186" height="136" rx="20" fill="#10151C" stroke="#242E3B" stroke-width="1"/>
+  <rect x="230" y="374" width="40" height="40" rx="12" fill="#833300"/>
+  <rect x="244" y="385" width="12" height="19" rx="2" fill="none" stroke="#FFDBC9" stroke-width="1.8"/>
+  <rect x="247" y="382" width="6" height="3" rx="1" fill="#FFDBC9"/>
+  <rect x="324" y="378" width="64" height="22" rx="11" fill="#004E5F"/>
+  <text x="336" y="393" class="font badge-good">84% ⚡</text>
+  <text x="230" y="448" class="font card-title">Bateria</text>
+  <text x="230" y="466" class="font card-desc">Poziom, kondycja, napięcie</text>
+  <text x="230" y="481" class="font card-desc">i wykres prądu (mA)</text>
+
+  <!-- Row 3 Left: Testy sprzętu -->
+  <rect x="18" y="510" width="186" height="136" rx="20" fill="#10151C" stroke="#242E3B" stroke-width="1"/>
+  <rect x="32" y="524" width="40" height="40" rx="12" fill="#004E5F"/>
+  <path d="M48 534 h8 M50 534 v6 l-5 10 a2 2 0 0 0 1.8 3 h10.4 a2 2 0 0 0 1.8-3 l-5-10 v-6" fill="none" stroke="#B3EBFF" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="128" y="528" width="62" height="22" rx="11" fill="#004E5F"/>
+  <text x="140" y="543" class="font badge-good">4 testy</text>
+  <text x="32" y="598" class="font card-title">Testy sprzętu</text>
+  <text x="32" y="616" class="font card-desc">Piksele, multi-touch,</text>
+  <text x="32" y="631" class="font card-desc">stereo 440 Hz i haptyka</text>
+
+  <!-- Row 3 Right: Stress-Test CPU -->
+  <rect x="216" y="510" width="186" height="136" rx="20" fill="#10151C" stroke="#242E3B" stroke-width="1"/>
+  <rect x="230" y="524" width="40" height="40" rx="12" fill="#004E5F"/>
+  <path d="M242 550 a10 10 0 1 1 16 0" fill="none" stroke="#B3EBFF" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="250" y1="546" x2="256" y2="539" stroke="#FFB68D" stroke-width="2" stroke-linecap="round"/>
+  <rect x="320" y="528" width="68" height="22" rx="11" fill="#324052"/>
+  <text x="331" y="543" class="font badge-neutral">1–5 min</text>
+  <text x="230" y="598" class="font card-title">Stress-Test CPU</text>
+  <text x="230" y="616" class="font card-desc">Obciążenie rdzeni,</text>
+  <text x="230" y="631" class="font card-desc">throttling i termika</text>
+
+  <!-- Footer Strip -->
+  <rect x="18" y="666" width="384" height="68" rx="18" fill="#0B0F14" stroke="#202833" stroke-width="1"/>
+  <text x="36" y="694" class="font card-title">Tryb AMOLED (#000000) · Material 3</text>
+  <text x="36" y="716" class="font card-desc">Wyszukiwarka indeksuje nazwy kategorii i parametry (np. AV1, 5G, NFC)</text>
+</svg>

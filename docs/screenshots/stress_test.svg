@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 760" width="420" height="760" role="img" aria-label="GearSense ekran Stress-Test CPU i Termiki z wykresami wydajności, temperatury i podsumowaniem">
+  <defs>
+    <linearGradient id="perfGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFB68D" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFB68D" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tempGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF897D" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FF897D" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .top-title { font-size: 19px; font-weight: 600; fill: #E9EFF6; }
+      .sec-title { font-size: 14.5px; font-weight: 600; fill: #E9EFF6; }
+      .lbl-sm { font-size: 11px; fill: #9FB0C3; }
+      .val-big { font-size: 18px; font-weight: 700; fill: #E9EFF6; }
+      .val-med { font-size: 14px; font-weight: 700; fill: #E9EFF6; }
+      .badge-warn { font-size: 11px; font-weight: 600; fill: #FFDAD6; }
+      .badge-good { font-size: 11px; font-weight: 600; fill: #B3EBFF; }
+      .chip-sel { font-size: 12px; font-weight: 700; fill: #5A2100; }
+      .chip-idle { font-size: 12px; font-weight: 500; fill: #DCE4F0; }
+      .btn-stop { font-size: 13px; font-weight: 700; fill: #FFDAD6; }
+    </style>
+  </defs>
+
+  <rect width="420" height="760" rx="28" fill="#101720"/>
+  <rect x="1" y="1" width="418" height="758" rx="27" fill="none" stroke="#283444" stroke-width="1.5"/>
+
+  <!-- TopAppBar -->
+  <path d="M36 38 L24 38 M24 38 L30 32 M24 38 L30 44" stroke="#E9EFF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="54" y="44" class="font top-title">Stress-Test CPU</text>
+
+  <!-- Control & Safety Card -->
+  <rect x="16" y="64" width="388" height="174" rx="20" fill="#151E2A" stroke="#2A3647" stroke-width="1"/>
+  <text x="32" y="92" class="font sec-title">Sterowanie i bezpieczeństwo</text>
+  <rect x="276" y="75" width="112" height="24" rx="12" fill="#93000A"/>
+  <text x="332" y="91" class="font badge-warn" text-anchor="middle">LIVE · 8 wątków</text>
+
+  <!-- Safety Strip -->
+  <rect x="32" y="106" width="356" height="30" rx="10" fill="#233040"/>
+  <text x="44" y="125" class="font lbl-sm">Auto-stop &gt; 46,0 °C · SEVERE/CRITICAL · stop w tle</text>
+
+  <!-- Duration Chips -->
+  <rect x="32" y="144" width="112" height="32" rx="10" fill="#1D2734" stroke="#303E52"/>
+  <text x="88" y="164" class="font chip-idle" text-anchor="middle">1 min</text>
+  <rect x="154" y="144" width="112" height="32" rx="10" fill="#FFB68D"/>
+  <text x="210" y="164" class="font chip-sel" text-anchor="middle">3 min</text>
+  <rect x="276" y="144" width="112" height="32" rx="10" fill="#1D2734" stroke="#303E52"/>
+  <text x="332" y="164" class="font chip-idle" text-anchor="middle">5 min</text>
+
+  <!-- Stop Button -->
+  <rect x="32" y="186" width="356" height="40" rx="13" fill="#93000A"/>
+  <text x="210" y="211" class="font btn-stop" text-anchor="middle">■ Stop testu (FLAG_KEEP_SCREEN_ON)</text>
+
+  <!-- Live Telemetry Tiles -->
+  <rect x="16" y="250" width="122" height="66" rx="15" fill="#151E2A" stroke="#2A3647"/>
+  <text x="28" y="271" class="font lbl-sm">Czas do końca</text>
+  <text x="28" y="300" class="font val-big">01:18</text>
+
+  <rect x="148" y="250" width="124" height="66" rx="15" fill="#151E2A" stroke="#2A3647"/>
+  <text x="160" y="271" class="font lbl-sm">Pobór prądu</text>
+  <text x="160" y="300" class="font val-big">-1480 mA</text>
+
+  <rect x="282" y="250" width="122" height="66" rx="15" fill="#151E2A" stroke="#2A3647"/>
+  <text x="294" y="271" class="font lbl-sm">Status termiczny</text>
+  <rect x="292" y="281" width="100" height="24" rx="12" fill="#93000A"/>
+  <text x="342" y="297" class="font badge-warn" text-anchor="middle">Umiarkowane</text>
+
+  <!-- Chart 1: CPU Performance % -->
+  <rect x="16" y="328" width="388" height="162" rx="20" fill="#151E2A" stroke="#2A3647"/>
+  <text x="32" y="354" class="font sec-title">Wydajność CPU (% szczytu)</text>
+  <rect x="286" y="338" width="102" height="22" rx="11" fill="#004E5F"/>
+  <text x="337" y="353" class="font badge-good" text-anchor="middle">1,34 MOps/s</text>
+
+  <rect x="32" y="368" width="356" height="108" rx="14" fill="#1B2533" stroke="#2F3D50"/>
+  <text x="46" y="388" class="font lbl-sm">Aktualnie: <tspan fill="#E9EFF6" font-weight="700">86%</tspan>   Min: <tspan fill="#E9EFF6" font-weight="700">84%</tspan>   Maks: <tspan fill="#E9EFF6" font-weight="700">100%</tspan></text>
+  <line x1="44" y1="406" x2="376" y2="406" stroke="#3B4B61" stroke-dasharray="5 6"/>
+  <line x1="44" y1="436" x2="376" y2="436" stroke="#3B4B61" stroke-dasharray="5 6"/>
+  <line x1="44" y1="464" x2="376" y2="464" stroke="#3B4B61" stroke-dasharray="5 6"/>
+  <path d="M 48 402 C 95 400, 125 404, 165 408 C 205 412, 235 436, 285 442 C 325 446, 350 444, 370 444 L 370 466 L 48 466 Z" fill="url(#perfGrad)"/>
+  <path d="M 48 402 C 95 400, 125 404, 165 408 C 205 412, 235 436, 285 442 C 325 446, 350 444, 370 444" fill="none" stroke="#FFB68D" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="370" cy="444" r="4" fill="#FFB68D"/>
+
+  <!-- Chart 2: Battery Temperature -->
+  <rect x="16" y="502" width="388" height="146" rx="20" fill="#151E2A" stroke="#2A3647"/>
+  <text x="32" y="528" class="font sec-title">Temperatura baterii w czasie</text>
+  <rect x="314" y="512" width="74" height="22" rx="11" fill="#93000A"/>
+  <text x="351" y="527" class="font badge-warn" text-anchor="middle">41,4 °C</text>
+
+  <rect x="32" y="542" width="356" height="92" rx="14" fill="#1B2533" stroke="#2F3D50"/>
+  <text x="46" y="560" class="font lbl-sm">Aktualnie: <tspan fill="#E9EFF6" font-weight="700">41,4 °C</tspan>   Min: <tspan fill="#E9EFF6" font-weight="700">31,8 °C</tspan>   Maks: <tspan fill="#E9EFF6" font-weight="700">41,4 °C</tspan></text>
+  <line x1="44" y1="576" x2="376" y2="576" stroke="#3B4B61" stroke-dasharray="5 6"/>
+  <line x1="44" y1="600" x2="376" y2="600" stroke="#3B4B61" stroke-dasharray="5 6"/>
+  <line x1="44" y1="622" x2="376" y2="622" stroke="#3B4B61" stroke-dasharray="5 6"/>
+  <path d="M 48 620 C 100 614, 150 604, 210 594 C 270 584, 320 578, 370 572 L 370 626 L 48 626 Z" fill="url(#tempGrad)"/>
+  <path d="M 48 620 C 100 614, 150 604, 210 594 C 270 584, 320 578, 370 572" fill="none" stroke="#FF897D" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="370" cy="572" r="4" fill="#FF897D"/>
+
+  <!-- Summary Strip -->
+  <rect x="16" y="660" width="388" height="84" rx="20" fill="#151E2A" stroke="#6DD3F2" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="32" y="688" class="font sec-title">Podsumowanie testu</text>
+  <rect x="272" y="672" width="116" height="22" rx="11" fill="#004E5F"/>
+  <text x="330" y="687" class="font badge-good" text-anchor="middle">Stabilność 86,4%</text>
+  <text x="32" y="712" class="font lbl-sm">Szczyt: <tspan fill="#E9EFF6" font-weight="600">1,56 MOps/s</tspan> · Śr.: <tspan fill="#E9EFF6" font-weight="600">1,42 MOps/s</tspan> · Min: <tspan fill="#E9EFF6" font-weight="600">1,31 MOps/s</tspan></text>
+  <text x="32" y="730" class="font lbl-sm">Maks. temp.: <tspan fill="#E9EFF6" font-weight="600">41,4 °C</tspan> · Szczyt. pobór: <tspan fill="#E9EFF6" font-weight="600">1540 mA</tspan> · Kopiuj raport</text>
+</svg>

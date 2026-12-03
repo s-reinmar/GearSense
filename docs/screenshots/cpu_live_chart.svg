@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 760" width="420" height="760" role="img" aria-label="GearSense ekran Procesor z wykresem taktowania na żywo">
+  <defs>
+    <linearGradient id="cpuAreaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFB68D" stop-opacity="0.34"/>
+      <stop offset="75%" stop-color="#FFB68D" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFB68D" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .top-title { font-size: 19px; font-weight: 600; fill: #E9EFF6; }
+      .sec-title { font-size: 15px; font-weight: 600; fill: #E9EFF6; }
+      .val-big { font-size: 18px; font-weight: 700; fill: #E9EFF6; }
+      .val-med { font-size: 15px; font-weight: 700; fill: #E9EFF6; }
+      .lbl-sm { font-size: 11px; fill: #9FB0C3; }
+      .lbl-val { font-size: 12px; font-weight: 600; fill: #E9EFF6; }
+      .badge-live { font-size: 11px; font-weight: 600; fill: #B3EBFF; }
+      .pct-good { font-size: 11px; font-weight: 600; fill: #6DD3F2; }
+      .pct-warm { font-size: 11px; font-weight: 600; fill: #FFB68D; }
+    </style>
+  </defs>
+
+  <!-- Dark Theme Background -->
+  <rect width="420" height="760" rx="28" fill="#101720"/>
+  <rect x="1" y="1" width="418" height="758" rx="27" fill="none" stroke="#283444" stroke-width="1.5"/>
+
+  <!-- TopAppBar -->
+  <path d="M36 38 L24 38 M24 38 L30 32 M24 38 L30 44" stroke="#E9EFF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="54" y="44" class="font top-title">Procesor</text>
+
+  <!-- Card 1: Live CPU Frequency Chart -->
+  <rect x="16" y="68" width="388" height="292" rx="20" fill="#151E2A" stroke="#2A3647" stroke-width="1"/>
+  <rect x="32" y="84" width="34" height="34" rx="10" fill="#833300"/>
+  <rect x="41" y="93" width="16" height="16" rx="3" fill="none" stroke="#FFDBC9" stroke-width="1.7"/>
+  <text x="78" y="106" class="font sec-title">Taktowanie rdzeni na żywo</text>
+  <rect x="308" y="89" width="80" height="24" rx="12" fill="#004E5F"/>
+  <text x="320" y="105" class="font badge-live">LIVE · 2 s</text>
+  <line x1="32" y1="130" x2="388" y2="130" stroke="#2A3647" stroke-width="1"/>
+
+  <text x="32" y="150" class="font lbl-sm">Średnie taktowanie (60 próbek · co 2 s)</text>
+
+  <!-- LiveLineChart Surface -->
+  <rect x="32" y="160" width="356" height="184" rx="16" fill="#1B2533" stroke="#2F3D50" stroke-width="1"/>
+
+  <!-- Chart Header Stats -->
+  <circle cx="49" cy="186" r="4.5" fill="#FFB68D"/>
+  <text x="61" y="179" class="font lbl-sm">Aktualnie</text>
+  <text x="61" y="198" class="font val-big">2240 MHz</text>
+
+  <text x="276" y="179" class="font lbl-sm" text-anchor="end">Min</text>
+  <text x="276" y="195" class="font lbl-val" text-anchor="end">1180 MHz</text>
+
+  <text x="372" y="179" class="font lbl-sm" text-anchor="end">Maks</text>
+  <text x="372" y="195" class="font lbl-val" text-anchor="end">2840 MHz</text>
+
+  <!-- Helper dashed grid -->
+  <line x1="44" y1="220" x2="376" y2="220" stroke="#3B4B61" stroke-width="1" stroke-dasharray="5 6"/>
+  <line x1="44" y1="255" x2="376" y2="255" stroke="#3B4B61" stroke-width="1" stroke-dasharray="5 6"/>
+  <line x1="44" y1="290" x2="376" y2="290" stroke="#3B4B61" stroke-width="1" stroke-dasharray="5 6"/>
+  <line x1="44" y1="325" x2="376" y2="325" stroke="#3B4B61" stroke-width="1" stroke-dasharray="5 6"/>
+
+  <!-- Gradient Fill under Smooth Bezier Curve -->
+  <path d="M 48 308 C 68 308, 72 282, 92 282 C 112 282, 118 296, 138 296 C 158 296, 165 256, 185 256 C 205 256, 212 272, 232 272 C 252 272, 260 226, 282 226 C 304 226, 314 248, 332 248 C 350 248, 358 238, 370 238 L 370 326 L 48 326 Z" fill="url(#cpuAreaGrad)"/>
+
+  <!-- Smooth Bezier Stroke -->
+  <path d="M 48 308 C 68 308, 72 282, 92 282 C 112 282, 118 296, 138 296 C 158 296, 165 256, 185 256 C 205 256, 212 272, 232 272 C 252 272, 260 226, 282 226 C 304 226, 314 248, 332 248 C 350 248, 358 238, 370 238" fill="none" stroke="#FFB68D" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Live Endpoint Dot -->
+  <circle cx="370" cy="238" r="9" fill="#FFB68D" fill-opacity="0.24"/>
+  <circle cx="370" cy="238" r="4.5" fill="#FFB68D"/>
+  <circle cx="370" cy="238" r="2" fill="#101720"/>
+
+  <!-- Core Frequency Tiles Grid (8 cores) -->
+  <!-- Row 1 -->
+  <rect x="16" y="376" width="188" height="82" rx="16" fill="#151E2A" stroke="#2A3647" stroke-width="1"/>
+  <text x="30" y="398" class="font lbl-sm">Rdzeń 0</text>
+  <text x="190" y="398" class="font pct-warm" text-anchor="end">86%</text>
+  <text x="30" y="422" class="font val-med">2450 MHz</text>
+  <rect x="30" y="434" width="160" height="5" rx="2.5" fill="#253141"/>
+  <rect x="30" y="434" width="138" height="5" rx="2.5" fill="#FFB68D"/>
+  <text x="30" y="451" class="font lbl-sm">600 – 2840 MHz</text>
+
+  <rect x="216" y="376" width="188" height="82" rx="16" fill="#151E2A" stroke="#2A3647" stroke-width="1"/>
+  <text x="230" y="398" class="font lbl-sm">Rdzeń 1</text>
+  <text x="390" y="398" class="font pct-warm" text-anchor="end">82%</text>
+  <text x="230" y="422" class="font val-med">2320 MHz</text>
+  <rect x="230" y="434" width="160" height="5" rx="2.5" fill="#253141"/>
+  <rect x="230" y="434" width="131" height="5" rx="2.5" fill="#FFB68D"/>
+  <text x="230" y="451" class="font lbl-sm">600 – 2840 MHz</text>
+
+  <!-- Row 2 -->
+  <rect x="16" y="468" width="188" height="82" rx="16" fill="#151E2A" stroke="#2A3647" stroke-width="1"/>
+  <text x="30" y="490" class="font lbl-sm">Rdzeń 2</text>
+  <text x="190" y="490" class="font pct-good" text-anchor="end">74%</text>
+  <text x="30" y="514" class="font val-med">2110 MHz</text>
+  <rect x="30" y="526" width="160" height="5" rx="2.5" fill="#253141"/>
+  <rect x="30" y="526" width="118" height="5" rx="2.5" fill="#6DD3F2"/>
+  <text x="30" y="543" class="font lbl-sm">600 – 2840 MHz</text>
+
+  <rect x="216" y="468" width="188" height="82" rx="16" fill="#151E2A" stroke="#2A3647" stroke-width="1"/>
+  <text x="230" y="490" class="font lbl-sm">Rdzeń 3</text>
+  <text x="390" y="490" class="font pct-good" text-anchor="end">72%</text>
+  <text x="230" y="514" class="font val-med">2040 MHz</text>
+  <rect x="230" y="526" width="160" height="5" rx="2.5" fill="#253141"/>
+  <rect x="230" y="526" width="115" height="5" rx="2.5" fill="#6DD3F2"/>
+  <text x="230" y="543" class="font lbl-sm">600 – 2840 MHz</text>
+
+  <!-- Row 3 -->
+  <rect x="16" y="560" width="188" height="82" rx="16" fill="#151E2A" stroke="#2A3647" stroke-width="1"/>
+  <text x="30" y="582" class="font lbl-sm">Rdzeń 4</text>
+  <text x="190" y="582" class="font pct-good" text-anchor="end">64%</text>
+  <text x="30" y="606" class="font val-med">1520 MHz</text>
+  <rect x="30" y="618" width="160" height="5" rx="2.5" fill="#253141"/>
+  <rect x="30" y="618" width="102" height="5" rx="2.5" fill="#6DD3F2"/>
+  <text x="30" y="635" class="font lbl-sm">300 – 2380 MHz</text>
+
+  <rect x="216" y="560" width="188" height="82" rx="16" fill="#151E2A" stroke="#2A3647" stroke-width="1"/>
+  <text x="230" y="582" class="font lbl-sm">Rdzeń 5</text>
+  <text x="390" y="582" class="font pct-good" text-anchor="end">64%</text>
+  <text x="230" y="606" class="font val-med">1520 MHz</text>
+  <rect x="230" y="618" width="160" height="5" rx="2.5" fill="#253141"/>
+  <rect x="230" y="618" width="102" height="5" rx="2.5" fill="#6DD3F2"/>
+  <text x="230" y="635" class="font lbl-sm">300 – 2380 MHz</text>
+
+  <!-- Row 4 -->
+  <rect x="16" y="652" width="188" height="82" rx="16" fill="#151E2A" stroke="#2A3647" stroke-width="1"/>
+  <text x="30" y="674" class="font lbl-sm">Rdzeń 6</text>
+  <text x="190" y="674" class="font pct-good" text-anchor="end">52%</text>
+  <text x="30" y="698" class="font val-med">1240 MHz</text>
+  <rect x="30" y="710" width="160" height="5" rx="2.5" fill="#253141"/>
+  <rect x="30" y="710" width="83" height="5" rx="2.5" fill="#6DD3F2"/>
+  <text x="30" y="727" class="font lbl-sm">300 – 2380 MHz</text>
+
+  <rect x="216" y="652" width="188" height="82" rx="16" fill="#151E2A" stroke="#2A3647" stroke-width="1"/>
+  <text x="230" y="674" class="font lbl-sm">Rdzeń 7</text>
+  <text x="390" y="674" class="font pct-good" text-anchor="end">52%</text>
+  <text x="230" y="698" class="font val-med">1240 MHz</text>
+  <rect x="230" y="710" width="160" height="5" rx="2.5" fill="#253141"/>
+  <rect x="230" y="710" width="83" height="5" rx="2.5" fill="#6DD3F2"/>
+  <text x="230" y="727" class="font lbl-sm">300 – 2380 MHz</text>
+</svg>

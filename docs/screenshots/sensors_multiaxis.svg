@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 760" width="420" height="760" role="img" aria-label="GearSense ekran Czujniki z wykresem 3-osiowym MultiAxisLiveChart">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .top-title { font-size: 19px; font-weight: 600; fill: #E9EFF6; }
+      .sec-title { font-size: 15px; font-weight: 600; fill: #E9EFF6; }
+      .lbl-sm { font-size: 11px; fill: #9FB0C3; }
+      .lbl-axis { font-size: 10.5px; fill: #9FB0C3; }
+      .val-axis { font-size: 12px; font-weight: 700; fill: #E9EFF6; }
+      .chip-active { font-size: 12px; font-weight: 600; fill: #5A2100; }
+      .chip-idle { font-size: 12px; font-weight: 500; fill: #DCE4F0; }
+      .btn-lbl { font-size: 12px; font-weight: 600; fill: #DCE4F0; }
+      .badge-live { font-size: 11px; font-weight: 600; fill: #B3EBFF; }
+    </style>
+  </defs>
+
+  <rect width="420" height="760" rx="28" fill="#101720"/>
+  <rect x="1" y="1" width="418" height="758" rx="27" fill="none" stroke="#283444" stroke-width="1.5"/>
+
+  <!-- TopAppBar -->
+  <path d="M36 38 L24 38 M24 38 L30 32 M24 38 L30 44" stroke="#E9EFF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="54" y="44" class="font top-title">Czujniki</text>
+
+  <!-- Category Filter Chips -->
+  <rect x="16" y="68" width="112" height="36" rx="18" fill="#FFB68D"/>
+  <text x="72" y="90" class="font chip-active" text-anchor="middle">Ruch (6)</text>
+  <rect x="138" y="68" width="124" height="36" rx="18" fill="#182230" stroke="#303E52" stroke-width="1"/>
+  <text x="200" y="90" class="font chip-idle" text-anchor="middle">Pozycja (5)</text>
+  <rect x="272" y="68" width="132" height="36" rx="18" fill="#182230" stroke="#303E52" stroke-width="1"/>
+  <text x="338" y="90" class="font chip-idle" text-anchor="middle">Środowisko (3)</text>
+
+  <!-- Expanded 3-Axis Sensor Card: Akcelerometr -->
+  <rect x="16" y="120" width="388" height="384" rx="20" fill="#151E2A" stroke="#FFB68D" stroke-width="1.2"/>
+  <text x="32" y="148" class="font sec-title">Akcelerometr</text>
+  <text x="32" y="166" class="font lbl-sm">Producent: Bosch · Pobór: 0,18 mA</text>
+
+  <!-- Pause Button & Badge -->
+  <rect x="242" y="132" width="76" height="30" rx="15" fill="#2A3646" stroke="#3D4E64" stroke-width="1"/>
+  <rect x="255" y="141" width="3" height="12" rx="1" fill="#E9EFF6"/>
+  <rect x="261" y="141" width="3" height="12" rx="1" fill="#E9EFF6"/>
+  <text x="272" y="151" class="font btn-lbl">Pauza</text>
+
+  <rect x="326" y="135" width="62" height="24" rx="12" fill="#004E5F"/>
+  <text x="357" y="151" class="font badge-live" text-anchor="middle">18 FPS</text>
+
+  <!-- MultiAxisLiveChart Container -->
+  <rect x="32" y="182" width="356" height="284" rx="16" fill="#1B2533" stroke="#2F3D50" stroke-width="1"/>
+
+  <!-- X / Y / Z Legend Chips -->
+  <rect x="44" y="196" width="106" height="44" rx="10" fill="#151E2A" stroke="#FFB68D" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="57" cy="218" r="4" fill="#FFB68D"/>
+  <text x="68" y="213" class="font lbl-axis">Oś X</text>
+  <text x="68" y="230" class="font val-axis">0,24 m/s²</text>
+
+  <rect x="157" y="196" width="106" height="44" rx="10" fill="#151E2A" stroke="#6DD3F2" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="170" cy="218" r="4" fill="#6DD3F2"/>
+  <text x="181" y="213" class="font lbl-axis">Oś Y</text>
+  <text x="181" y="230" class="font val-axis">9,81 m/s²</text>
+
+  <rect x="270" y="196" width="106" height="44" rx="10" fill="#151E2A" stroke="#FF897D" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="283" cy="218" r="4" fill="#FF897D"/>
+  <text x="294" y="213" class="font lbl-axis">Oś Z</text>
+  <text x="294" y="230" class="font val-axis">-0,18 m/s²</text>
+
+  <!-- Gridlines + Emphasized Zero Baseline -->
+  <line x1="44" y1="262" x2="376" y2="262" stroke="#3B4B61" stroke-width="1" stroke-dasharray="5 6"/>
+  <line x1="44" y1="306" x2="376" y2="306" stroke="#3B4B61" stroke-width="1" stroke-dasharray="5 6"/>
+  <line x1="44" y1="352" x2="376" y2="352" stroke="#7D8B9B" stroke-width="1.2"/>
+  <line x1="44" y1="398" x2="376" y2="398" stroke="#3B4B61" stroke-width="1" stroke-dasharray="5 6"/>
+  <line x1="44" y1="432" x2="376" y2="432" stroke="#3B4B61" stroke-width="1" stroke-dasharray="5 6"/>
+
+  <!-- Y Axis (Teal, gravity ~9.81 m/s2) -->
+  <path d="M 48 276 C 74 276, 86 268, 114 270 C 142 272, 158 294, 188 286 C 218 278, 240 268, 276 272 C 312 276, 336 270, 370 272" fill="none" stroke="#6DD3F2" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="370" cy="272" r="4" fill="#6DD3F2"/>
+
+  <!-- X Axis (Amber, around 0) -->
+  <path d="M 48 348 C 76 348, 92 330, 120 338 C 148 346, 168 372, 198 360 C 228 348, 250 326, 284 338 C 318 350, 340 342, 370 344" fill="none" stroke="#FFB68D" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="370" cy="344" r="4" fill="#FFB68D"/>
+
+  <!-- Z Axis (Coral Red, slight negative tilt) -->
+  <path d="M 48 366 C 78 366, 94 388, 124 378 C 154 368, 174 344, 206 356 C 238 368, 260 384, 294 372 C 328 360, 346 364, 370 360" fill="none" stroke="#FF897D" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="370" cy="360" r="4" fill="#FF897D"/>
+
+  <!-- Min / Max Footer -->
+  <text x="44" y="454" class="font lbl-sm">Min: -1,84 m/s²</text>
+  <text x="376" y="454" class="font lbl-sm" text-anchor="end">Maks: 10,42 m/s²</text>
+  <text x="32" y="488" class="font lbl-sm">Bufor kołowy: 60 próbek · automatyczne zatrzymanie w tle (RESUMED)</text>
+
+  <!-- Collapsed Card 2: Żyroskop -->
+  <rect x="16" y="520" width="388" height="96" rx="20" fill="#151E2A" stroke="#2A3647" stroke-width="1"/>
+  <text x="32" y="548" class="font sec-title">Żyroskop</text>
+  <text x="32" y="567" class="font lbl-sm">Producent: Bosch · Pobór: 0,55 mA</text>
+  <text x="32" y="596" class="font lbl-sm">Dotknij, aby otworzyć wykres na żywo (X / Y / Z)</text>
+  <path d="M372 560 L380 568 L372 576" fill="none" stroke="#9FB0C3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Collapsed Card 3: Magnetometr -->
+  <rect x="16" y="632" width="388" height="96" rx="20" fill="#151E2A" stroke="#2A3647" stroke-width="1"/>
+  <text x="32" y="660" class="font sec-title">Magnetometr (Kompas)</text>
+  <text x="32" y="679" class="font lbl-sm">Producent: AKM · Pobór: 1,10 mA · 44,2 µT</text>
+  <text x="32" y="708" class="font lbl-sm">Dotknij, aby otworzyć wykres na żywo (X / Y / Z)</text>
+  <path d="M372 672 L380 680 L372 688" fill="none" stroke="#9FB0C3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
