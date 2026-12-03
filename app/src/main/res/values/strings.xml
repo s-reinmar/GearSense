@@ -1,5 +1,69 @@
 <resources>
     <string name="app_name">GearSense</string>
-    <string name="status_ready">GearSense – gotowe</string>
-    <string name="cd_gearsense_emblem">Emblemat GearSense</string>
+
+    <!-- Navigation & common -->
+    <string name="cd_navigate_back">Wróć</string>
+    <string name="cd_copy_value">Kopiuj wartość do schowka</string>
+    <string name="cd_gearsense_emblem">Ikona aplikacji GearSense</string>
+    <string name="copied_to_clipboard">Skopiowano: %1$s</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_header_title">Moduły diagnostyczne</string>
+    <string name="dashboard_header_subtitle">14 kategorii sprzętowych i systemowych</string>
+    <string name="dashboard_badge_offline">Offline</string>
+
+    <!-- 14 category titles -->
+    <string name="section_system_title">System</string>
+    <string name="section_processor_title">Procesor</string>
+    <string name="section_display_title">Wyświetlacz</string>
+    <string name="section_network_title">Sieć</string>
+    <string name="section_battery_title">Bateria</string>
+    <string name="section_android_title">Android</string>
+    <string name="section_devices_title">Urządzenia</string>
+    <string name="section_thermal_title">Termika</string>
+    <string name="section_sensors_title">Czujniki</string>
+    <string name="section_apps_title">Aplikacje</string>
+    <string name="section_codecs_title">Kodeki</string>
+    <string name="section_directories_title">Katalogi</string>
+    <string name="section_system_files_title">Pliki systemowe</string>
+    <string name="section_about_title">O programie</string>
+
+    <!-- 14 category descriptions -->
+    <string name="section_system_desc">Model, płyta główna i pamięć RAM</string>
+    <string name="section_processor_desc">Architektura CPU, rdzenie i GPU</string>
+    <string name="section_display_desc">Rozdzielczość, DPI i odświeżanie</string>
+    <string name="section_network_desc">Wi-Fi, sieć komórkowa i IP</string>
+    <string name="section_battery_desc">Stan ogniwa, napięcie i ładowanie</string>
+    <string name="section_android_desc">Wersja systemu, API i zabezpieczenia</string>
+    <string name="section_devices_desc">Aparaty, audio, Bluetooth i USB</string>
+    <string name="section_thermal_desc">Strefy termiczne i chłodzenie</string>
+    <string name="section_sensors_desc">Akcelerometr, żyroskop i czujniki</string>
+    <string name="section_apps_desc">Zainstalowane pakiety i uprawnienia</string>
+    <string name="section_codecs_desc">Dekodery i enkodery multimediów</string>
+    <string name="section_directories_desc">Ścieżki pamięci i montowania</string>
+    <string name="section_system_files_desc">Właściwości systemu i /proc</string>
+    <string name="section_about_desc">Wersja aplikacji i prywatność</string>
+
+    <!-- About screen -->
+    <string name="about_motto">Zero reklam / Zero trackerów</string>
+    <string name="about_tagline">Przejrzysta diagnostyka sprzętu i systemu Android</string>
+    <string name="about_section_app_info">Informacje o aplikacji</string>
+    <string name="about_label_name">Nazwa</string>
+    <string name="about_label_version">Wersja aplikacji</string>
+    <string name="about_label_package">Identyfikator pakietu</string>
+    <string name="about_section_privacy">Prywatność i architektura</string>
+    <string name="about_label_privacy">Polityka prywatności</string>
+    <string name="about_desc_privacy">Brak reklam, brak telemetrii i brak zewnętrznych trackerów. Wszystkie odczyty odbywają się lokalnie na urządzeniu.</string>
+    <string name="about_badge_local">100% lokalnie</string>
+    <string name="about_label_stack">Interfejs</string>
+    <string name="about_value_stack">Jetpack Compose + Material 3</string>
+    <string name="about_desc_stack">Obsługa trybu jasnego, ciemnego oraz Dynamic Color.</string>
+    <string name="about_badge_ready">Gotowe</string>
+
+    <!-- Placeholder screen -->
+    <string name="placeholder_badge">W przygotowaniu</string>
+    <string name="placeholder_card_title">Status modułu</string>
+    <string name="placeholder_label_section">Sekcja</string>
+    <string name="placeholder_label_route">Identyfikator trasy</string>
+    <string name="placeholder_desc_pending">Ekran i odczyty diagnostyczne dla tej kategorii zostaną podpięte w kolejnym etapie.</string>
 </resources>
