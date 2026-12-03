@@ -8,6 +8,7 @@
     <string name="copied_to_clipboard">Skopiowano: %1$s</string>
     <string name="value_unknown">Nieznane</string>
     <string name="value_unavailable">Niedostępne</string>
+    <string name="value_restricted_by_android">Ograniczone przez system Android</string>
     <string name="badge_live">LIVE</string>
     <string name="badge_supported">Wspierane</string>
     <string name="badge_unsupported">Brak</string>
@@ -29,7 +30,7 @@
     <string name="section_sensors_title">Czujniki</string>
     <string name="section_apps_title">Aplikacje</string>
     <string name="section_codecs_title">Kodeki</string>
-    <string name="section_directories_title">Katalogi</string>
+    <string name="section_directories_title">Katalogi i pamięć</string>
     <string name="section_system_files_title">Pliki systemowe</string>
     <string name="section_about_title">O programie</string>
 
@@ -45,8 +46,8 @@
     <string name="section_sensors_desc">Akcelerometr, żyroskop i czujniki</string>
     <string name="section_apps_desc">Zainstalowane pakiety i uprawnienia</string>
     <string name="section_codecs_desc">Dekodery i enkodery multimediów</string>
-    <string name="section_directories_desc">Ścieżki pamięci i montowania</string>
-    <string name="section_system_files_desc">Właściwości systemu i /proc</string>
+    <string name="section_directories_desc">Pamięć wewnętrzna, SD i ścieżki</string>
+    <string name="section_system_files_desc">Build, getprop, JVM i środowisko</string>
     <string name="section_about_desc">Wersja aplikacji i prywatność</string>
 
     <!-- System screen -->
@@ -93,17 +94,17 @@
     <string name="cpu_label_features">Zestawy instrukcji</string>
     <string name="cpu_label_proc_access">Odczyt /proc/cpuinfo</string>
     <string name="cpu_proc_access_ok">Dostępny</string>
-    <string name="cpu_proc_access_restricted">Ograniczony przez Android</string>
+    <string name="cpu_proc_access_restricted">Ograniczone przez system Android</string>
     <string name="cpu_proc_access_restricted_desc">Polityka bezpieczeństwa SELinux w tej wersji Androida ogranicza szczegółowe pola /proc/cpuinfo.</string>
     <string name="cpu_card_live_freq">Taktowanie rdzeni na żywo</string>
     <string name="cpu_live_badge">LIVE · 1,5 s</string>
     <string name="cpu_core_title">Rdzeń %1$d</string>
     <string name="cpu_core_offline">Uśpiony</string>
-    <string name="cpu_core_blocked">Zablokowane</string>
-    <string name="cpu_core_blocked_sub">Ograniczenie systemu</string>
+    <string name="cpu_core_blocked">Ograniczone</string>
+    <string name="cpu_core_blocked_sub">Ograniczone przez system Android</string>
     <string name="cpu_core_range">%1$s – %2$s</string>
     <string name="cpu_sysfs_restricted_label">Dostęp do częstotliwości (sysfs)</string>
-    <string name="cpu_sysfs_restricted_value">Częściowo lub całkowicie zablokowany</string>
+    <string name="cpu_sysfs_restricted_value">Ograniczone przez system Android</string>
     <string name="cpu_sysfs_restricted_desc">Nowsze wersje Androida (SELinux) mogą blokować odczyt plików scaling_cur_freq dla zwykłych aplikacji bez roota.</string>
     <string name="cpu_sysfs_restricted_badge">SELinux</string>
 
@@ -195,10 +196,10 @@
     <string name="thermal_card_zones">Dostępne strefy termiczne</string>
     <string name="thermal_zones_count">%1$d aktywnych</string>
     <string name="thermal_zones_empty_label">Odczyt stref termicznych</string>
-    <string name="thermal_zones_empty_value">Brak dostępnych czujników sysfs</string>
+    <string name="thermal_zones_empty_value">Ograniczone przez system Android</string>
     <string name="thermal_zones_empty_desc">Polityka SELinux na tym urządzeniu blokuje bezpośredni dostęp do plików /sys/class/thermal.</string>
     <string name="thermal_zones_partial_label">Dostęp do /sys/class/thermal</string>
-    <string name="thermal_zones_partial_value">Ograniczony przez Androida</string>
+    <string name="thermal_zones_partial_value">Ograniczone przez system Android</string>
     <string name="thermal_zones_partial_desc">Pokazano zweryfikowany odczyt z czujnika baterii; pozostałe strefy systemowe wymagają wyższych uprawnień.</string>
 
     <!-- Android screen -->
@@ -343,6 +344,43 @@
     <string name="codecs_empty_title">Brak kodeków</string>
     <string name="codecs_empty_desc">Nie wykryto kodeków dla wybranej kategorii i kierunku.</string>
 
+    <!-- Storage & Directories screen -->
+    <string name="storage_card_internal">Pamięć wewnętrzna</string>
+    <string name="storage_card_sd">Karta SD</string>
+    <string name="storage_card_system">Partycja systemowa</string>
+    <string name="storage_progress_label">Wykorzystanie przestrzeni</string>
+    <string name="storage_used_of_total">Zajęte: %1$s z %2$s (%3$d%%)</string>
+    <string name="storage_free_short">Wolne: %1$s</string>
+    <string name="storage_label_total">Pojemność całkowita</string>
+    <string name="storage_label_used">Zajęte miejsce</string>
+    <string name="storage_label_free">Wolne miejsce</string>
+    <string name="storage_status_optimal">Optymalne</string>
+    <string name="storage_status_high">Wysokie</string>
+    <string name="storage_status_low">Mało miejsca</string>
+    <string name="storage_paths_title">Ścieżki systemowe</string>
+    <string name="storage_paths_count">%1$d ścieżek</string>
+    <string name="storage_paths_expand_hint">Dotknij, aby rozwinąć i kopiować ścieżki katalogów</string>
+    <string name="cd_toggle_paths">Rozwiń lub zwiń ścieżki systemowe</string>
+
+    <!-- System Properties screen -->
+    <string name="sysprops_search_placeholder">Szukaj właściwości lub wartości…</string>
+    <string name="sysprops_filter_all">Wszystkie (%1$d)</string>
+    <string name="sysprops_filter_build">Build / getprop (%1$d)</string>
+    <string name="sysprops_filter_jvm">JVM (%1$d)</string>
+    <string name="sysprops_filter_env">Środowisko (%1$d)</string>
+    <string name="sysprops_group_build">Właściwości Build i getprop</string>
+    <string name="sysprops_group_jvm">Właściwości JVM</string>
+    <string name="sysprops_group_env">Zmienne środowiskowe (getenv)</string>
+    <string name="sysprops_getprop_restricted_label">Odczyt polecenia getprop</string>
+    <string name="sysprops_getprop_restricted_desc">Wyświetlono publiczne właściwości Build oraz dostępne właściwości ro.* bez uprawnień roota.</string>
+    <string name="sysprops_empty_title">Brak wyników</string>
+    <string name="sysprops_empty_desc">Nie znaleziono właściwości pasujących do wpisanego zapytania.</string>
+
+    <!-- Export report -->
+    <string name="action_export_report">Eksportuj raport</string>
+    <string name="export_report_subject">Raport diagnostyczny GearSense – %1$s</string>
+    <string name="export_report_chooser">Udostępnij raport GearSense</string>
+
     <!-- About screen -->
     <string name="about_motto">Zero reklam / Zero trackerów</string>
     <string name="about_tagline">Przejrzysta diagnostyka sprzętu i systemu Android</string>
@@ -358,11 +396,4 @@
     <string name="about_value_stack">Jetpack Compose + Material 3</string>
     <string name="about_desc_stack">Obsługa trybu jasnego, ciemnego oraz Dynamic Color.</string>
     <string name="about_badge_ready">Gotowe</string>
-
-    <!-- Placeholder screen -->
-    <string name="placeholder_badge">W przygotowaniu</string>
-    <string name="placeholder_card_title">Status modułu</string>
-    <string name="placeholder_label_section">Sekcja</string>
-    <string name="placeholder_label_route">Identyfikator trasy</string>
-    <string name="placeholder_desc_pending">Ekran i odczyty diagnostyczne dla tej kategorii zostaną podpięte w kolejnym etapie.</string>
 </resources>

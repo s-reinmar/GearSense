@@ -1,6 +1,8 @@
 package com.gearsense.app.ui.screens
 
+import android.content.Context
 import android.content.res.Configuration
+import android.os.Build
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,22 +29,204 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.R
+import com.gearsense.app.data.BatteryChargeStatus
+import com.gearsense.app.data.BatteryRepository
+import com.gearsense.app.data.CpuRepository
+import com.gearsense.app.data.DisplayRepository
+import com.gearsense.app.data.NetworkRepository
+import com.gearsense.app.data.RamStatus
+import com.gearsense.app.data.SensorsRepository
+import com.gearsense.app.data.StorageRepository
+import com.gearsense.app.data.StorageUsageStatus
+import com.gearsense.app.data.SystemRepository
+import com.gearsense.app.data.SystemThermalLevel
+import com.gearsense.app.data.ThermalRepository
+import com.gearsense.app.data.WifiConnectionStatus
 import com.gearsense.app.ui.components.BadgeType
 import com.gearsense.app.ui.components.StatusBadge
 import com.gearsense.app.ui.navigation.Screen
 import com.gearsense.app.ui.theme.GearSenseTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.isActive
+
+data class TileLiveSummary(
+  val text: String,
+  val badgeType: BadgeType = BadgeType.Neutral,
+)
+
+class DashboardViewModel(
+  private val context: Context,
+) : ViewModel() {
+  private val systemRepo = SystemRepository(context)
+  private val batteryRepo = BatteryRepository(context)
+  private val thermalRepo = ThermalRepository(context)
+  private val networkRepo = NetworkRepository(context)
+  private val displayRepo = DisplayRepository(context)
+  private val storageRepo = StorageRepository(context)
+  private val cpuRepo = CpuRepository()
+  private val sensorsRepo = SensorsRepository(context)
+
+  private val staticSummariesFlow: Flow<Map<Screen, TileLiveSummary>> = flow {
+    val map = mutableMapOf<Screen, TileLiveSummary>()
+
+    runCatching {
+      val cpu = cpuRepo.readSnapshot()
+      map[Screen.PROCESSOR] = TileLiveSummary("${cpu.physicalCoreCount} rdzeni", BadgeType.Neutral)
+    }
+
+    runCatching {
+      val display = displayRepo.readDisplayInfo()
+      val badgeType = if (display.currentRefreshRateHz >= 89.5f) BadgeType.Good else BadgeType.Neutral
+      map[Screen.DISPLAY] = TileLiveSummary(display.currentRefreshRateFormatted, badgeType)
+    }
+
+    map[Screen.ANDROID] = TileLiveSummary("Android ${Build.VERSION.RELEASE}", BadgeType.Good)
+
+    runCatching {
+      val sensors = sensorsRepo.readStaticSnapshot()
+      map[Screen.SENSORS] = TileLiveSummary("${sensors.totalCount} szt.", BadgeType.Neutral)
+    }
+
+    runCatching {
+      val storage = storageRepo.readStorageInfo().internalStorage
+      if (storage.isAccessible) {
+        val type = when (storage.status) {
+          StorageUsageStatus.Optimal -> BadgeType.Good
+          StorageUsageStatus.High -> BadgeType.Neutral
+          StorageUsageStatus.LowSpace -> BadgeType.Warning
+        }
+        map[Screen.DIRECTORIES] = TileLiveSummary("${storage.usagePercent}%", type)
+      }
+    }
+
+    emit(map)
+  }.flowOn(Dispatchers.IO)
+
+  private val liveRamFlow: Flow<TileLiveSummary> = flow {
+    while (currentCoroutineContext().isActive) {
+      val ram = runCatching { systemRepo.readSnapshot().ram }.getOrNull()
+      if (ram != null) {
+        val badgeType = when (ram.status) {
+          RamStatus.Optimal -> BadgeType.Good
+          RamStatus.High -> BadgeType.Neutral
+          RamStatus.LowMemory -> BadgeType.Warning
+        }
+        emit(TileLiveSummary("RAM ${ram.usagePercent}%", badgeType))
+      }
+      delay(3_000L)
+    }
+  }.flowOn(Dispatchers.IO)
+
+  val summaries: StateFlow<Map<Screen, TileLiveSummary>> = combine(
+    staticSummariesFlow,
+    liveRamFlow,
+    batteryRepo.observeBatteryInfo(currentPollIntervalMs = 5_000L),
+    thermalRepo.observeThermalInfo(pollIntervalMs = 5_000L),
+    networkRepo.observeNetworkInfo(),
+  ) { staticMap, ramSummary, battery, thermal, network ->
+    val merged = staticMap.toMutableMap()
+    merged[Screen.SYSTEM] = ramSummary
+
+    val batteryBadgeType = when {
+      battery.levelPercent <= 15 && battery.chargeStatus != BatteryChargeStatus.Charging -> BadgeType.Warning
+      battery.chargeStatus == BatteryChargeStatus.Charging || battery.levelPercent >= 50 -> BadgeType.Good
+      else -> BadgeType.Neutral
+    }
+    val batteryText = if (battery.chargeStatus == BatteryChargeStatus.Charging) {
+      "${battery.levelPercent}% ⚡"
+    } else {
+      "${battery.levelPercent}%"
+    }
+    merged[Screen.BATTERY] = TileLiveSummary(batteryText, batteryBadgeType)
+
+    val (thermalText, thermalType) = when (thermal.systemLevel) {
+      SystemThermalLevel.Optimal -> "Optymalna" to BadgeType.Good
+      SystemThermalLevel.Light -> "Lekkie" to BadgeType.Neutral
+      SystemThermalLevel.Moderate -> "Nagrzanie" to BadgeType.Warning
+      SystemThermalLevel.Severe -> "Throttling" to BadgeType.Warning
+      SystemThermalLevel.Critical -> "Krytyczna" to BadgeType.Warning
+      SystemThermalLevel.Emergency -> "Alarm" to BadgeType.Warning
+      SystemThermalLevel.Shutdown -> "Krytyczna" to BadgeType.Warning
+      SystemThermalLevel.UnsupportedApi -> {
+        val firstZone = thermal.zones.firstOrNull()
+        (firstZone?.temperatureFormatted ?: "OK") to BadgeType.Neutral
+      }
+    }
+    merged[Screen.THERMAL] = TileLiveSummary(thermalText, thermalType)
+
+    val (netText, netType) = when {
+      network.wifi.status == WifiConnectionStatus.Connected -> "Wi-Fi" to BadgeType.Good
+      network.cellular.isCellularActive -> (network.cellular.networkTypeLabel ?: "Sieć kom.") to BadgeType.Good
+      else -> "Offline" to BadgeType.Neutral
+    }
+    merged[Screen.NETWORK] = TileLiveSummary(netText, netType)
+
+    merged
+  }.stateIn(
+    scope = viewModelScope,
+    started = SharingStarted.WhileSubscribed(5_000L),
+    initialValue = mapOf(
+      Screen.ANDROID to TileLiveSummary("Android ${Build.VERSION.RELEASE}", BadgeType.Good),
+    ),
+  )
+
+  companion object {
+    fun factory(context: Context): ViewModelProvider.Factory = viewModelFactory {
+      initializer {
+        DashboardViewModel(context.applicationContext)
+      }
+    }
+  }
+}
 
 @Composable
 fun DashboardScreen(
+  onCategoryClick: (Screen) -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  val context = LocalContext.current
+  val viewModel: DashboardViewModel = viewModel(
+    factory = DashboardViewModel.factory(context),
+  )
+  val liveSummaries by viewModel.summaries.collectAsStateWithLifecycle()
+
+  DashboardScreenContent(
+    liveSummaries = liveSummaries,
+    onCategoryClick = onCategoryClick,
+    modifier = modifier,
+  )
+}
+
+@Composable
+private fun DashboardScreenContent(
+  liveSummaries: Map<Screen, TileLiveSummary>,
   onCategoryClick: (Screen) -> Unit,
   modifier: Modifier = Modifier,
 ) {
@@ -71,6 +255,7 @@ fun DashboardScreen(
         CategoryTile(
           index = index + 1,
           screen = screen,
+          summary = liveSummaries[screen],
           onClick = { onCategoryClick(screen) },
         )
       }
@@ -115,6 +300,7 @@ private fun DashboardHeader() {
 private fun CategoryTile(
   index: Int,
   screen: Screen,
+  summary: TileLiveSummary?,
   onClick: () -> Unit,
 ) {
   val isAbout = screen == Screen.ABOUT
@@ -135,7 +321,7 @@ private fun CategoryTile(
     onClick = onClick,
     modifier = Modifier
       .fillMaxWidth()
-      .heightIn(min = 136.dp)
+      .heightIn(min = 142.dp)
       .testTag("dashboard_tile_${screen.route}"),
     shape = RoundedCornerShape(20.dp),
     colors = CardDefaults.cardColors(
@@ -149,7 +335,7 @@ private fun CategoryTile(
     Column(
       modifier = Modifier
         .fillMaxSize()
-        .padding(16.dp),
+        .padding(14.dp),
       verticalArrangement = Arrangement.SpaceBetween,
     ) {
       Row(
@@ -171,14 +357,22 @@ private fun CategoryTile(
           )
         }
 
-        Text(
-          text = index.toString().padStart(2, '0'),
-          style = MaterialTheme.typography.labelMedium,
-          color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-        )
+        if (summary != null) {
+          StatusBadge(
+            text = summary.text,
+            type = summary.badgeType,
+            modifier = Modifier.padding(start = 6.dp),
+          )
+        } else {
+          Text(
+            text = index.toString().padStart(2, '0'),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+          )
+        }
       }
 
-      Spacer(modifier = Modifier.height(14.dp))
+      Spacer(modifier = Modifier.height(12.dp))
 
       Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
@@ -206,6 +400,15 @@ private fun CategoryTile(
 @Composable
 private fun DashboardScreenPreview() {
   GearSenseTheme(dynamicColor = false) {
-    DashboardScreen(onCategoryClick = {})
+    DashboardScreenContent(
+      liveSummaries = mapOf(
+        Screen.SYSTEM to TileLiveSummary("RAM 58%", BadgeType.Good),
+        Screen.BATTERY to TileLiveSummary("84% ⚡", BadgeType.Good),
+        Screen.THERMAL to TileLiveSummary("Optymalna", BadgeType.Good),
+        Screen.DISPLAY to TileLiveSummary("120 Hz", BadgeType.Good),
+        Screen.NETWORK to TileLiveSummary("Wi-Fi", BadgeType.Good),
+      ),
+      onCategoryClick = {},
+    )
   }
 }

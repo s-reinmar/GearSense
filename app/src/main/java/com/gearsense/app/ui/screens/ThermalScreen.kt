@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.DeviceThermostat
 import androidx.compose.material.icons.rounded.Thermostat
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -49,12 +50,12 @@ import kotlinx.coroutines.flow.stateIn
 class ThermalViewModel(
   repository: ThermalRepository,
 ) : ViewModel() {
-  val uiState: StateFlow<ThermalInfo> = repository
+  val uiState: StateFlow<ThermalInfo?> = repository
     .observeThermalInfo(pollIntervalMs = 2_000L)
     .stateIn(
       scope = viewModelScope,
       started = SharingStarted.WhileSubscribed(5_000L),
-      initialValue = repository.readSnapshot(),
+      initialValue = null,
     )
 
   companion object {
@@ -77,11 +78,21 @@ fun ThermalScreen(
   )
   val thermalInfo by viewModel.uiState.collectAsStateWithLifecycle()
 
-  ThermalScreenContent(
-    thermalInfo = thermalInfo,
-    modifier = modifier,
-    onValueCopied = onValueCopied,
-  )
+  val current = thermalInfo
+  if (current == null) {
+    Box(
+      modifier = modifier.fillMaxSize(),
+      contentAlignment = Alignment.Center,
+    ) {
+      CircularProgressIndicator()
+    }
+  } else {
+    ThermalScreenContent(
+      thermalInfo = current,
+      modifier = modifier,
+      onValueCopied = onValueCopied,
+    )
+  }
 }
 
 @Composable

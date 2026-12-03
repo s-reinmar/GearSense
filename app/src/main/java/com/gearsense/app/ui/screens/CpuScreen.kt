@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.DeveloperBoard
 import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -46,12 +47,12 @@ import kotlinx.coroutines.flow.stateIn
 class CpuViewModel(
   repository: CpuRepository,
 ) : ViewModel() {
-  val uiState: StateFlow<CpuInfo> = repository
+  val uiState: StateFlow<CpuInfo?> = repository
     .observeCpuInfo(intervalMs = 1_500L)
     .stateIn(
       scope = viewModelScope,
       started = SharingStarted.WhileSubscribed(5_000L),
-      initialValue = repository.readSnapshot(),
+      initialValue = null,
     )
 
   companion object {
@@ -71,11 +72,21 @@ fun CpuScreen(
   val viewModel: CpuViewModel = viewModel(factory = CpuViewModel.Factory)
   val cpuInfo by viewModel.uiState.collectAsStateWithLifecycle()
 
-  CpuScreenContent(
-    cpuInfo = cpuInfo,
-    modifier = modifier,
-    onValueCopied = onValueCopied,
-  )
+  val current = cpuInfo
+  if (current == null) {
+    Box(
+      modifier = modifier.fillMaxSize(),
+      contentAlignment = Alignment.Center,
+    ) {
+      CircularProgressIndicator()
+    }
+  } else {
+    CpuScreenContent(
+      cpuInfo = current,
+      modifier = modifier,
+      onValueCopied = onValueCopied,
+    )
+  }
 }
 
 @Composable

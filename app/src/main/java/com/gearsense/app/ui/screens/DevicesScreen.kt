@@ -59,7 +59,7 @@ class DevicesViewModel(
 
   init {
     viewModelScope.launch {
-      val snapshot = withContext(Dispatchers.Default) {
+      val snapshot = withContext(Dispatchers.IO) {
         repository.readDevicesInfo()
       }
       _uiState.value = snapshot
