@@ -38,10 +38,12 @@ import com.example.R
 import com.gearsense.app.ui.navigation.ROUTE_DASHBOARD
 import com.gearsense.app.ui.navigation.Screen
 import com.gearsense.app.ui.screens.AboutScreen
+import com.gearsense.app.ui.screens.AndroidScreen
 import com.gearsense.app.ui.screens.BatteryScreen
 import com.gearsense.app.ui.screens.CpuScreen
 import com.gearsense.app.ui.screens.DashboardScreen
 import com.gearsense.app.ui.screens.DisplayScreen
+import com.gearsense.app.ui.screens.NetworkScreen
 import com.gearsense.app.ui.screens.PlaceholderScreen
 import com.gearsense.app.ui.screens.SystemScreen
 import com.gearsense.app.ui.screens.ThermalScreen
@@ -141,7 +143,9 @@ private fun GearSenseApp() {
             Screen.SYSTEM -> SystemScreen(onValueCopied = handleValueCopied)
             Screen.PROCESSOR -> CpuScreen(onValueCopied = handleValueCopied)
             Screen.DISPLAY -> DisplayScreen(onValueCopied = handleValueCopied)
+            Screen.NETWORK -> NetworkScreen(onValueCopied = handleValueCopied)
             Screen.BATTERY -> BatteryScreen(onValueCopied = handleValueCopied)
+            Screen.ANDROID -> AndroidScreen(onValueCopied = handleValueCopied)
             Screen.THERMAL -> ThermalScreen(onValueCopied = handleValueCopied)
             Screen.ABOUT -> AboutScreen(onValueCopied = handleValueCopied)
             else -> PlaceholderScreen(

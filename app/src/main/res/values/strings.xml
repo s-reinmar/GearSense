@@ -201,6 +201,74 @@
     <string name="thermal_zones_partial_value">Ograniczony przez Androida</string>
     <string name="thermal_zones_partial_desc">Pokazano zweryfikowany odczyt z czujnika baterii; pozostałe strefy systemowe wymagają wyższych uprawnień.</string>
 
+    <!-- Android screen -->
+    <string name="android_card_system">Wersja systemu i poprawki</string>
+    <string name="android_label_version">Wersja Androida</string>
+    <string name="android_label_api">Poziom API</string>
+    <string name="android_desc_api">Poziom interfejsu programistycznego SDK tego systemu.</string>
+    <string name="android_label_security_patch">Poprawka bezpieczeństwa</string>
+    <string name="android_desc_security_patch">Data biuletynu zabezpieczeń Android (Security Patch Level).</string>
+    <string name="android_card_features">Funkcje systemu i lokalizacja</string>
+    <string name="android_label_treble">Project Treble</string>
+    <string name="android_desc_treble">Oddzielenie warstwy sprzętowej (HAL) od systemu ułatwiające aktualizacje.</string>
+    <string name="android_label_ab">Seamless Updates (A/B)</string>
+    <string name="android_desc_ab">Dwa zestawy partycji systemowych pozwalające instalować aktualizacje w tle.</string>
+    <string name="android_label_gms">Google Play Services</string>
+    <string name="android_desc_gms">Wersja pakietu Usług Google Play (com.google.android.gms).</string>
+    <string name="android_gms_not_installed">Nie zainstalowano</string>
+    <string name="android_label_encryption">Szyfrowanie pamięci</string>
+    <string name="android_desc_encryption">Ochrona danych użytkownika zapisanych w pamięci wewnętrznej urządzenia.</string>
+    <string name="android_encryption_active_fbe">Aktywne (FBE – szyfrowanie plików)</string>
+    <string name="android_encryption_active_fde">Aktywne (FDE – szyfrowanie dysku)</string>
+    <string name="android_encryption_active">Aktywne</string>
+    <string name="android_encryption_inactive">Wyłączone</string>
+    <string name="android_encryption_unsupported">Nieobsługiwane</string>
+    <string name="android_badge_encrypted">Zaszyfrowana</string>
+    <string name="android_badge_unencrypted">Brak szyfrowania</string>
+    <string name="android_label_timezone">Strefa czasowa</string>
+    <string name="android_label_language">Język systemu</string>
+    <string name="android_card_developer">Opcje programistyczne i bezpieczeństwo</string>
+    <string name="android_label_dev_options">Opcje programistyczne</string>
+    <string name="android_desc_dev_options">Ustawienia zaawansowane przeznaczone dla deweloperów.</string>
+    <string name="android_label_usb_debug">Debugowanie USB (ADB)</string>
+    <string name="android_desc_usb_debug_on">Włączone debugowanie ADB zwiększa ryzyko po podłączeniu do nieznanych komputerów.</string>
+    <string name="android_desc_usb_debug_off">Połączenie ADB przez USB jest zablokowane.</string>
+    <string name="android_badge_enabled">Włączone</string>
+    <string name="android_badge_disabled">Wyłączone</string>
+    <string name="android_badge_installed">Zainstalowane</string>
+
+    <!-- Network screen -->
+    <string name="network_card_wifi">Wi-Fi</string>
+    <string name="network_label_wifi_status">Status połączenia</string>
+    <string name="network_wifi_connected">Połączono</string>
+    <string name="network_wifi_disconnected">Rozłączono</string>
+    <string name="network_wifi_disabled">Wi-Fi wyłączone</string>
+    <string name="network_label_wifi_ssid">Nazwa sieci (SSID)</string>
+    <string name="network_wifi_ssid_permission_needed">Ukryta (wymaga uprawnienia lokalizacji)</string>
+    <string name="network_wifi_ssid_location_off">Ukryta – włącz usługę Lokalizacja w ustawieniach Androida</string>
+    <string name="network_wifi_ssid_permission_denied">Brak zgody na odczyt nazwy sieci Wi-Fi</string>
+    <string name="network_wifi_request_ssid_button">Pokaż nazwę sieci (wymaga uprawnienia)</string>
+    <string name="network_label_wifi_band">Pasmo częstotliwości</string>
+    <string name="network_desc_wifi_band">Pasmo 5 GHz i 6 GHz oferuje wyższe przepustowości i mniejsze zakłócenia niż 2,4 GHz.</string>
+    <string name="network_label_wifi_speed">Prędkość linku</string>
+    <string name="network_desc_wifi_speed">Aktualna prędkość negocjowana z punktem dostępowym Wi-Fi.</string>
+    <string name="network_label_wifi_ip">Lokalny adres IP</string>
+    <string name="network_desc_wifi_ip">Adres przydzielony urządzeniu w sieci lokalnej (LinkProperties).</string>
+    <string name="network_card_cellular">Sieć komórkowa</string>
+    <string name="network_label_carrier">Operator</string>
+    <string name="network_carrier_none">Brak sieci / Brak karty SIM</string>
+    <string name="network_label_cell_type">Typ sieci</string>
+    <string name="network_desc_cell_type">Technologia transmisji danych (5G / LTE / 3G / 2G).</string>
+    <string name="network_cell_permission_needed">Wymaga uprawnienia telefonu</string>
+    <string name="network_cell_request_type_button">Pokaż typ sieci (wymaga uprawnienia)</string>
+    <string name="network_label_roaming">Stan roamingu</string>
+    <string name="network_roaming_active">Aktywny roaming</string>
+    <string name="network_roaming_inactive">Sieć macierzysta (brak roamingu)</string>
+    <string name="network_badge_active">Aktywna</string>
+    <string name="network_badge_inactive">Nieaktywna</string>
+    <string name="network_badge_roaming">Roaming</string>
+    <string name="network_badge_home">Krajowa</string>
+
     <!-- About screen -->
     <string name="about_motto">Zero reklam / Zero trackerów</string>
     <string name="about_tagline">Przejrzysta diagnostyka sprzętu i systemu Android</string>
