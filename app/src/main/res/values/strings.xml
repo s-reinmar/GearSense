@@ -269,6 +269,55 @@
     <string name="network_badge_roaming">Roaming</string>
     <string name="network_badge_home">Krajowa</string>
 
+    <!-- Sensors screen -->
+    <string name="sensors_summary_card">Podsumowanie czujników</string>
+    <string name="sensors_label_total">Wykryte czujniki</string>
+    <string name="sensors_desc_lifecycle">Odczyty na żywo działają wyłącznie, gdy ten ekran jest aktywny (RESUMED).</string>
+    <string name="sensors_count_total">%1$d czujników</string>
+    <string name="sensors_category_motion">Ruch</string>
+    <string name="sensors_category_position">Pozycja</string>
+    <string name="sensors_category_environment">Środowisko</string>
+    <string name="sensors_meta_format">Producent: %1$s · Pobór: %2$s</string>
+    <string name="sensors_waiting_value">Oczekiwanie na odczyt…</string>
+    <string name="sensors_trigger_value">Wyzwalacz zdarzeniowy</string>
+    <string name="sensors_empty_title">Brak czujników</string>
+    <string name="sensors_empty_desc">System nie zgłosił żadnych aktywnych czujników w tej kategorii.</string>
+
+    <!-- Devices screen -->
+    <string name="devices_card_gpu">Układ graficzny (GPU)</string>
+    <string name="devices_label_gpu_renderer">Renderer GPU</string>
+    <string name="devices_label_gpu_vendor">Producent GPU</string>
+    <string name="devices_label_opengl">Wersja OpenGL ES</string>
+    <string name="devices_label_vulkan">Wsparcie Vulkan</string>
+    <string name="devices_desc_vulkan_supported">Nowoczesne, niskopoziomowe API graficzne (poziom sprzętowy %1$d).</string>
+    <string name="devices_desc_vulkan_unsupported">Urządzenie nie zgłasza sprzętowego wsparcia dla API Vulkan.</string>
+    <string name="devices_card_cameras">Aparaty (Camera2)</string>
+    <string name="devices_cameras_count">%1$d obiektywów</string>
+    <string name="devices_cameras_none">Nie wykryto aparatów</string>
+    <string name="devices_camera_back">Aparat tylny</string>
+    <string name="devices_camera_front">Aparat przedni</string>
+    <string name="devices_camera_external">Aparat zewnętrzny</string>
+    <string name="devices_camera_badge_back">Tył</string>
+    <string name="devices_camera_badge_front">Przód</string>
+    <string name="devices_camera_badge_external">Zewnętrzny</string>
+    <string name="devices_camera_details">Przysłona: %1$s · Ogniskowa: %2$s · Camera2: %3$s</string>
+    <string name="devices_card_modules">Moduły łączności i sprzętu</string>
+    <string name="devices_badge_available">Dostępne</string>
+    <string name="devices_badge_missing">Brak</string>
+    <string name="devices_module_nfc">NFC</string>
+    <string name="devices_module_nfc_desc">Płatności zbliżeniowe i odczyt tagów NFC.</string>
+    <string name="devices_module_nfc_hce_desc">Obsługuje płatności zbliżeniowe (HCE) i tagi NFC.</string>
+    <string name="devices_module_ble">Bluetooth LE</string>
+    <string name="devices_module_ble_desc">Energooszczędna łączność z akcesoriami i czujnikami BLE.</string>
+    <string name="devices_module_biometrics">Biometria</string>
+    <string name="devices_module_biometrics_none_desc">Brak wykrytych sprzętowych czujników biometrycznych.</string>
+    <string name="devices_module_esim">eSIM</string>
+    <string name="devices_module_esim_desc">Wbudowany moduł eUICC umożliwiający cyfrową kartę SIM.</string>
+    <string name="devices_module_gps">GPS</string>
+    <string name="devices_module_gps_desc">Odbiornik nawigacji satelitarnej (GNSS / GPS).</string>
+    <string name="devices_module_usb_otg">USB OTG (Host)</string>
+    <string name="devices_module_usb_otg_desc">Możliwość podłączania pendrive’ów i peryferiów USB.</string>
+
     <!-- About screen -->
     <string name="about_motto">Zero reklam / Zero trackerów</string>
     <string name="about_tagline">Przejrzysta diagnostyka sprzętu i systemu Android</string>

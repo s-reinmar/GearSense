@@ -42,9 +42,11 @@ import com.gearsense.app.ui.screens.AndroidScreen
 import com.gearsense.app.ui.screens.BatteryScreen
 import com.gearsense.app.ui.screens.CpuScreen
 import com.gearsense.app.ui.screens.DashboardScreen
+import com.gearsense.app.ui.screens.DevicesScreen
 import com.gearsense.app.ui.screens.DisplayScreen
 import com.gearsense.app.ui.screens.NetworkScreen
 import com.gearsense.app.ui.screens.PlaceholderScreen
+import com.gearsense.app.ui.screens.SensorsScreen
 import com.gearsense.app.ui.screens.SystemScreen
 import com.gearsense.app.ui.screens.ThermalScreen
 import com.gearsense.app.ui.theme.GearSenseTheme
@@ -146,7 +148,9 @@ private fun GearSenseApp() {
             Screen.NETWORK -> NetworkScreen(onValueCopied = handleValueCopied)
             Screen.BATTERY -> BatteryScreen(onValueCopied = handleValueCopied)
             Screen.ANDROID -> AndroidScreen(onValueCopied = handleValueCopied)
+            Screen.DEVICES -> DevicesScreen(onValueCopied = handleValueCopied)
             Screen.THERMAL -> ThermalScreen(onValueCopied = handleValueCopied)
+            Screen.SENSORS -> SensorsScreen(onValueCopied = handleValueCopied)
             Screen.ABOUT -> AboutScreen(onValueCopied = handleValueCopied)
             else -> PlaceholderScreen(
               screen = screen,
