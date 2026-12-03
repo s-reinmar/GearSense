@@ -396,4 +396,13 @@
     <string name="about_value_stack">Jetpack Compose + Material 3</string>
     <string name="about_desc_stack">Obsługa trybu jasnego, ciemnego oraz Dynamic Color.</string>
     <string name="about_badge_ready">Gotowe</string>
+
+    <!-- Charts -->
+    <string name="chart_label_current">Aktualnie</string>
+    <string name="chart_label_min">Min</string>
+    <string name="chart_label_max">Maks</string>
+    <string name="chart_empty_state">Oczekiwanie na dane…</string>
+    <string name="chart_axis_x">Oś X</string>
+    <string name="chart_axis_y">Oś Y</string>
+    <string name="chart_axis_z">Oś Z</string>
 </resources>
