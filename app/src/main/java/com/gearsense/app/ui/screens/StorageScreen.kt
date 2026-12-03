@@ -63,6 +63,7 @@ import com.gearsense.app.data.StorageRepository
 import com.gearsense.app.data.StorageUsageStatus
 import com.gearsense.app.data.SystemPathEntry
 import com.gearsense.app.ui.components.BadgeType
+import com.gearsense.app.ui.components.DonutProgressChart
 import com.gearsense.app.ui.components.MetricProgressRow
 import com.gearsense.app.ui.components.MetricSectionCard
 import com.gearsense.app.ui.components.ReadableInfoRow
@@ -151,6 +152,7 @@ private fun StorageScreenContent(
         title = stringResource(R.string.storage_card_internal),
         icon = Icons.Rounded.PhoneAndroid,
         partition = info.internalStorage,
+        useDonutChart = true,
         onValueCopied = onValueCopied,
       )
 
@@ -185,6 +187,7 @@ private fun StoragePartitionCard(
   title: String,
   icon: ImageVector,
   partition: StoragePartitionInfo,
+  useDonutChart: Boolean = false,
   onValueCopied: ((String) -> Unit)?,
 ) {
   val (statusText, statusBadgeType) = when (partition.status) {
@@ -212,19 +215,71 @@ private fun StoragePartitionCard(
         onCopied = onValueCopied,
       )
     } else {
-      MetricProgressRow(
-        label = stringResource(R.string.storage_progress_label),
-        progress = partition.usageFraction,
-        primaryText = stringResource(
-          R.string.storage_used_of_total,
-          partition.usedFormatted,
-          partition.totalFormatted,
-          partition.usagePercent,
-        ),
-        secondaryText = stringResource(R.string.storage_free_short, partition.freeFormatted),
-        badge = statusText,
-        badgeType = statusBadgeType,
-      )
+      if (useDonutChart) {
+        val donutColor = when (statusBadgeType) {
+          BadgeType.Good -> MaterialTheme.colorScheme.tertiary
+          BadgeType.Warning -> MaterialTheme.colorScheme.error
+          BadgeType.Neutral -> MaterialTheme.colorScheme.primary
+        }
+
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+          DonutProgressChart(
+            progress = partition.usageFraction,
+            centerText = "${partition.usagePercent}%",
+            subText = stringResource(R.string.storage_donut_subtext),
+            color = donutColor,
+            size = 126.dp,
+            strokeWidth = 12.dp,
+          )
+
+          Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+          ) {
+            Text(
+              text = stringResource(R.string.storage_progress_label),
+              style = MaterialTheme.typography.labelLarge,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+              text = stringResource(
+                R.string.storage_used_of_total,
+                partition.usedFormatted,
+                partition.totalFormatted,
+                partition.usagePercent,
+              ),
+              style = MaterialTheme.typography.bodyMedium,
+              fontWeight = FontWeight.SemiBold,
+              color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+              text = stringResource(R.string.storage_free_short, partition.freeFormatted),
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          }
+        }
+      } else {
+        MetricProgressRow(
+          label = stringResource(R.string.storage_progress_label),
+          progress = partition.usageFraction,
+          primaryText = stringResource(
+            R.string.storage_used_of_total,
+            partition.usedFormatted,
+            partition.totalFormatted,
+            partition.usagePercent,
+          ),
+          secondaryText = stringResource(R.string.storage_free_short, partition.freeFormatted),
+          badge = statusText,
+          badgeType = statusBadgeType,
+        )
+      }
       ReadableInfoRow(
         label = stringResource(R.string.storage_label_total),
         value = partition.totalFormatted,

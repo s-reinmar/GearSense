@@ -1,5 +1,8 @@
 package com.gearsense.app.ui.screens
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,10 +17,14 @@ import androidx.compose.material.icons.rounded.DeveloperBoard
 import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,6 +41,7 @@ import com.gearsense.app.data.CpuCoreSnapshot
 import com.gearsense.app.data.CpuInfo
 import com.gearsense.app.data.CpuRepository
 import com.gearsense.app.ui.components.BadgeType
+import com.gearsense.app.ui.components.LiveLineChart
 import com.gearsense.app.ui.components.LiveMetricTileGrid
 import com.gearsense.app.ui.components.LiveMetricTileItem
 import com.gearsense.app.ui.components.MetricSectionCard
@@ -42,20 +50,63 @@ import com.gearsense.app.ui.components.StatusBadge
 import com.gearsense.app.ui.theme.GearSenseTheme
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+
+data class CpuUiState(
+  val cpuInfo: CpuInfo? = null,
+  val avgFreqHistoryMhz: List<Float> = emptyList(),
+)
 
 class CpuViewModel(
   repository: CpuRepository,
 ) : ViewModel() {
-  val uiState: StateFlow<CpuInfo?> = repository
-    .observeCpuInfo(intervalMs = 1_500L)
+  private val bufferLock = Any()
+  private val avgFreqHistoryBuffer = ArrayDeque<Float>(HISTORY_CAPACITY)
+
+  val uiState: StateFlow<CpuUiState> = repository
+    .observeCpuInfo(intervalMs = 1_000L)
+    .map { info ->
+      val historySnapshot = appendAverageFreqSample(info)
+      CpuUiState(
+        cpuInfo = info,
+        avgFreqHistoryMhz = historySnapshot,
+      )
+    }
     .stateIn(
       scope = viewModelScope,
-      started = SharingStarted.WhileSubscribed(5_000L),
-      initialValue = null,
+      started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 0L),
+      initialValue = CpuUiState(),
     )
 
+  private fun appendAverageFreqSample(info: CpuInfo): List<Float> = synchronized(bufferLock) {
+    val activeFreqsKHz = info.cores.mapNotNull { core ->
+      if (core.isOnline) core.currentFreqKHz else null
+    }
+    if (activeFreqsKHz.isNotEmpty()) {
+      val avgMhz = (activeFreqsKHz.sum().toDouble() / activeFreqsKHz.size.toDouble() / 1_000.0).toFloat()
+      if (avgFreqHistoryBuffer.size >= HISTORY_CAPACITY) {
+        avgFreqHistoryBuffer.removeFirst()
+      }
+      avgFreqHistoryBuffer.addLast(avgMhz)
+    }
+    avgFreqHistoryBuffer.toList()
+  }
+
+  fun clearHistory() {
+    synchronized(bufferLock) {
+      avgFreqHistoryBuffer.clear()
+    }
+  }
+
+  override fun onCleared() {
+    clearHistory()
+    super.onCleared()
+  }
+
   companion object {
+    const val HISTORY_CAPACITY = 60
+
     val Factory: ViewModelProvider.Factory = viewModelFactory {
       initializer {
         CpuViewModel(CpuRepository())
@@ -69,10 +120,19 @@ fun CpuScreen(
   modifier: Modifier = Modifier,
   onValueCopied: ((String) -> Unit)? = null,
 ) {
+  val context = LocalContext.current
   val viewModel: CpuViewModel = viewModel(factory = CpuViewModel.Factory)
-  val cpuInfo by viewModel.uiState.collectAsStateWithLifecycle()
+  val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-  val current = cpuInfo
+  DisposableEffect(viewModel, context) {
+    onDispose {
+      if (context.findHostActivity()?.isChangingConfigurations != true) {
+        viewModel.clearHistory()
+      }
+    }
+  }
+
+  val current = uiState.cpuInfo
   if (current == null) {
     Box(
       modifier = modifier.fillMaxSize(),
@@ -83,15 +143,23 @@ fun CpuScreen(
   } else {
     CpuScreenContent(
       cpuInfo = current,
+      avgFreqHistoryMhz = uiState.avgFreqHistoryMhz,
       modifier = modifier,
       onValueCopied = onValueCopied,
     )
   }
 }
 
+private tailrec fun Context.findHostActivity(): Activity? = when (this) {
+  is Activity -> this
+  is ContextWrapper -> baseContext.findHostActivity()
+  else -> null
+}
+
 @Composable
 private fun CpuScreenContent(
   cpuInfo: CpuInfo,
+  avgFreqHistoryMhz: List<Float>,
   modifier: Modifier = Modifier,
   onValueCopied: ((String) -> Unit)? = null,
 ) {
@@ -202,11 +270,27 @@ private fun CpuScreenContent(
         icon = Icons.Rounded.Speed,
         headerBadge = {
           StatusBadge(
-            text = stringResource(R.string.cpu_live_badge),
+            text = stringResource(R.string.cpu_live_badge_1s),
             type = if (cpuInfo.isSysfsFreqReadable) BadgeType.Good else BadgeType.Neutral,
           )
         },
       ) {
+        Text(
+          text = stringResource(R.string.cpu_chart_avg_title),
+          style = MaterialTheme.typography.labelLarge,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 6.dp),
+        )
+        LiveLineChart(
+          values = avgFreqHistoryMhz,
+          lineColor = MaterialTheme.colorScheme.primary,
+          unit = "MHz",
+          minLabel = true,
+          modifier = Modifier
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .testTag("cpu_avg_freq_chart"),
+        )
+
         LiveMetricTileGrid(
           items = coreTiles,
           onTileCopied = onValueCopied,
@@ -300,6 +384,7 @@ private fun CpuScreenPreview() {
           CpuCoreSnapshot(3, true, 2_910_000L, 500_000L, 3_100_000L, "2,91 GHz", "500 MHz", "3,10 GHz", 0.94f),
         ),
       ),
+      avgFreqHistoryMhz = listOf(1240f, 1480f, 1390f, 1650f, 1890f, 1740f, 1980f, 1720f),
     )
   }
 }

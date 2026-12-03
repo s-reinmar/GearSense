@@ -405,4 +405,10 @@
     <string name="chart_axis_x">Oś X</string>
     <string name="chart_axis_y">Oś Y</string>
     <string name="chart_axis_z">Oś Z</string>
+    <string name="chart_samples_badge">LIVE · %1$d/%2$d</string>
+    <string name="system_donut_ram_subtext">pamięci RAM</string>
+    <string name="storage_donut_subtext">zajęte</string>
+    <string name="battery_card_current_history">Historia prądu (mA)</string>
+    <string name="cpu_chart_avg_title">Średnie taktowanie (ostatnie 60 s)</string>
+    <string name="cpu_live_badge_1s">LIVE · 1 s</string>
 </resources>

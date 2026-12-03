@@ -1,6 +1,8 @@
 package com.gearsense.app.ui.screens
 
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +15,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.ShowChart
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +41,7 @@ import com.gearsense.app.data.BatteryInfo
 import com.gearsense.app.data.BatteryPowerSource
 import com.gearsense.app.data.BatteryRepository
 import com.gearsense.app.ui.components.BadgeType
+import com.gearsense.app.ui.components.LiveLineChart
 import com.gearsense.app.ui.components.MetricProgressRow
 import com.gearsense.app.ui.components.MetricSectionCard
 import com.gearsense.app.ui.components.ReadableInfoRow
@@ -43,20 +49,70 @@ import com.gearsense.app.ui.components.StatusBadge
 import com.gearsense.app.ui.theme.GearSenseTheme
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+
+data class BatteryUiState(
+  val batteryInfo: BatteryInfo,
+  val currentHistoryMa: List<Float> = emptyList(),
+)
 
 class BatteryViewModel(
   repository: BatteryRepository,
 ) : ViewModel() {
-  val uiState: StateFlow<BatteryInfo> = repository
-    .observeBatteryInfo(currentPollIntervalMs = 2_000L)
+  private val bufferLock = Any()
+  private val currentHistoryBuffer = ArrayDeque<Float>(HISTORY_CAPACITY)
+
+  private val initialInfo: BatteryInfo = repository.readSnapshot().also { snapshot ->
+    appendCurrentSample(snapshot.currentMilliAmps)
+  }
+
+  val uiState: StateFlow<BatteryUiState> = repository
+    .observeBatteryInfo(currentPollIntervalMs = 1_000L)
+    .map { info ->
+      val historySnapshot = appendCurrentSample(info.currentMilliAmps)
+      BatteryUiState(
+        batteryInfo = info,
+        currentHistoryMa = historySnapshot,
+      )
+    }
     .stateIn(
       scope = viewModelScope,
-      started = SharingStarted.WhileSubscribed(5_000L),
-      initialValue = repository.readSnapshot(),
+      started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 0L),
+      initialValue = BatteryUiState(
+        batteryInfo = initialInfo,
+        currentHistoryMa = snapshotHistory(),
+      ),
     )
 
+  private fun appendCurrentSample(currentMa: Int?): List<Float> = synchronized(bufferLock) {
+    if (currentMa != null) {
+      if (currentHistoryBuffer.size >= HISTORY_CAPACITY) {
+        currentHistoryBuffer.removeFirst()
+      }
+      currentHistoryBuffer.addLast(currentMa.toFloat())
+    }
+    currentHistoryBuffer.toList()
+  }
+
+  private fun snapshotHistory(): List<Float> = synchronized(bufferLock) {
+    currentHistoryBuffer.toList()
+  }
+
+  fun clearHistory() {
+    synchronized(bufferLock) {
+      currentHistoryBuffer.clear()
+    }
+  }
+
+  override fun onCleared() {
+    clearHistory()
+    super.onCleared()
+  }
+
   companion object {
+    const val HISTORY_CAPACITY = 60
+
     fun factory(context: Context): ViewModelProvider.Factory = viewModelFactory {
       initializer {
         BatteryViewModel(BatteryRepository(context.applicationContext))
@@ -74,18 +130,34 @@ fun BatteryScreen(
   val viewModel: BatteryViewModel = viewModel(
     factory = BatteryViewModel.factory(context),
   )
-  val batteryInfo by viewModel.uiState.collectAsStateWithLifecycle()
+  val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+  DisposableEffect(viewModel, context) {
+    onDispose {
+      if (context.findActivity()?.isChangingConfigurations != true) {
+        viewModel.clearHistory()
+      }
+    }
+  }
 
   BatteryScreenContent(
-    batteryInfo = batteryInfo,
+    batteryInfo = uiState.batteryInfo,
+    currentHistoryMa = uiState.currentHistoryMa,
     modifier = modifier,
     onValueCopied = onValueCopied,
   )
 }
 
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+  is Activity -> this
+  is ContextWrapper -> baseContext.findActivity()
+  else -> null
+}
+
 @Composable
 private fun BatteryScreenContent(
   batteryInfo: BatteryInfo,
+  currentHistoryMa: List<Float>,
   modifier: Modifier = Modifier,
   onValueCopied: ((String) -> Unit)? = null,
 ) {
@@ -182,6 +254,39 @@ private fun BatteryScreenContent(
         )
       }
 
+      val currentChartColor = when {
+        batteryInfo.currentMilliAmps != null && batteryInfo.currentMilliAmps > 0 ->
+          MaterialTheme.colorScheme.tertiary
+        batteryInfo.currentMilliAmps != null && batteryInfo.currentMilliAmps < 0 ->
+          MaterialTheme.colorScheme.primary
+        else -> MaterialTheme.colorScheme.secondary
+      }
+
+      MetricSectionCard(
+        title = stringResource(R.string.battery_card_current_history),
+        icon = Icons.Rounded.ShowChart,
+        headerBadge = {
+          StatusBadge(
+            text = stringResource(
+              R.string.chart_samples_badge,
+              currentHistoryMa.size,
+              BatteryViewModel.HISTORY_CAPACITY,
+            ),
+            type = if (currentHistoryMa.isNotEmpty()) BadgeType.Good else BadgeType.Neutral,
+          )
+        },
+      ) {
+        LiveLineChart(
+          values = currentHistoryMa,
+          lineColor = currentChartColor,
+          unit = "mA",
+          minLabel = true,
+          modifier = Modifier
+            .padding(horizontal = 16.dp, vertical = 10.dp)
+            .testTag("battery_current_chart"),
+        )
+      }
+
       MetricSectionCard(
         title = stringResource(R.string.battery_card_diagnostics),
         icon = Icons.Rounded.Bolt,
@@ -248,6 +353,7 @@ private fun BatteryScreenPreview() {
         currentMilliAmps = 1480,
         currentFormatted = "+1480 mA",
       ),
+      currentHistoryMa = listOf(1120f, 1280f, 1410f, 1390f, 1520f, 1490f, 1460f, 1480f),
     )
   }
 }
