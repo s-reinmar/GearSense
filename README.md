@@ -125,6 +125,6 @@ gradle :app:testDebugUnitTest
 
 ## Licencja
 
-Projekt udostępniany na licencji MIT — szczegóły w pliku [LICENSE](LICENSE).
+Projekt jest chroniony licencją **GNU General Public License v3.0 (GPL-3.0-or-later)** — szczegóły w pliku [LICENSE](LICENSE) oraz w oficjalnej treści licencji [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.html). Wszelkie modyfikacje i dystrybucje pochodne muszą zachować licencję GPLv3 oraz udostępniać kod źródłowy.
 
 Copyright (c) 2026 by s-reinmar
