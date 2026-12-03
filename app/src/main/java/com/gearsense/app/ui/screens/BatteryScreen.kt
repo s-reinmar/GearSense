@@ -40,6 +40,9 @@ import com.gearsense.app.data.BatteryHealthStatus
 import com.gearsense.app.data.BatteryInfo
 import com.gearsense.app.data.BatteryPowerSource
 import com.gearsense.app.data.BatteryRepository
+import com.gearsense.app.data.SettingsRepository
+import com.gearsense.app.data.TemperatureUnit
+import com.gearsense.app.data.formatTemperatureForUnit
 import com.gearsense.app.ui.components.BadgeType
 import com.gearsense.app.ui.components.LiveLineChart
 import com.gearsense.app.ui.components.MetricProgressRow
@@ -47,18 +50,24 @@ import com.gearsense.app.ui.components.MetricSectionCard
 import com.gearsense.app.ui.components.ReadableInfoRow
 import com.gearsense.app.ui.components.StatusBadge
 import com.gearsense.app.ui.theme.GearSenseTheme
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 data class BatteryUiState(
   val batteryInfo: BatteryInfo,
   val currentHistoryMa: List<Float> = emptyList(),
+  val temperatureUnit: TemperatureUnit = TemperatureUnit.Celsius,
 )
 
 class BatteryViewModel(
   repository: BatteryRepository,
+  settingsRepository: SettingsRepository,
 ) : ViewModel() {
   private val bufferLock = Any()
   private val currentHistoryBuffer = ArrayDeque<Float>(HISTORY_CAPACITY)
@@ -67,23 +76,35 @@ class BatteryViewModel(
     appendCurrentSample(snapshot.currentMilliAmps)
   }
 
-  val uiState: StateFlow<BatteryUiState> = repository
-    .observeBatteryInfo(currentPollIntervalMs = 1_000L)
-    .map { info ->
-      val historySnapshot = appendCurrentSample(info.currentMilliAmps)
-      BatteryUiState(
-        batteryInfo = info,
-        currentHistoryMa = historySnapshot,
-      )
+  @OptIn(ExperimentalCoroutinesApi::class)
+  private val batteryInfoWithHistoryFlow = settingsRepository.settings
+    .map { it.refreshInterval.intervalMs }
+    .distinctUntilChanged()
+    .flatMapLatest { pollIntervalMs ->
+      repository.observeBatteryInfo(currentPollIntervalMs = pollIntervalMs)
     }
-    .stateIn(
-      scope = viewModelScope,
-      started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 0L),
-      initialValue = BatteryUiState(
-        batteryInfo = initialInfo,
-        currentHistoryMa = snapshotHistory(),
-      ),
+    .map { info ->
+      info to appendCurrentSample(info.currentMilliAmps)
+    }
+
+  val uiState: StateFlow<BatteryUiState> = combine(
+    batteryInfoWithHistoryFlow,
+    settingsRepository.settings.map { it.temperatureUnit }.distinctUntilChanged(),
+  ) { (info, historySnapshot), tempUnit ->
+    BatteryUiState(
+      batteryInfo = info,
+      currentHistoryMa = historySnapshot,
+      temperatureUnit = tempUnit,
     )
+  }.stateIn(
+    scope = viewModelScope,
+    started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 0L),
+    initialValue = BatteryUiState(
+      batteryInfo = initialInfo,
+      currentHistoryMa = snapshotHistory(),
+      temperatureUnit = settingsRepository.settings.value.temperatureUnit,
+    ),
+  )
 
   private fun appendCurrentSample(currentMa: Int?): List<Float> = synchronized(bufferLock) {
     if (currentMa != null) {
@@ -115,7 +136,11 @@ class BatteryViewModel(
 
     fun factory(context: Context): ViewModelProvider.Factory = viewModelFactory {
       initializer {
-        BatteryViewModel(BatteryRepository(context.applicationContext))
+        val appContext = context.applicationContext
+        BatteryViewModel(
+          repository = BatteryRepository(appContext),
+          settingsRepository = SettingsRepository.getInstance(appContext),
+        )
       }
     }
   }
@@ -143,6 +168,7 @@ fun BatteryScreen(
   BatteryScreenContent(
     batteryInfo = uiState.batteryInfo,
     currentHistoryMa = uiState.currentHistoryMa,
+    temperatureUnit = uiState.temperatureUnit,
     modifier = modifier,
     onValueCopied = onValueCopied,
   )
@@ -158,6 +184,7 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
 private fun BatteryScreenContent(
   batteryInfo: BatteryInfo,
   currentHistoryMa: List<Float>,
+  temperatureUnit: TemperatureUnit = TemperatureUnit.Celsius,
   modifier: Modifier = Modifier,
   onValueCopied: ((String) -> Unit)? = null,
 ) {
@@ -309,10 +336,20 @@ private fun BatteryScreenContent(
           value = batteryInfo.technology ?: stringResource(R.string.value_unknown),
           onCopied = onValueCopied,
         )
+        val formattedTemperature = batteryInfo.temperatureCelsius?.let { tempC ->
+          formatTemperatureForUnit(tempC.toDouble(), temperatureUnit)
+        } ?: stringResource(R.string.value_unavailable)
+        val temperatureDescription = stringResource(
+          if (temperatureUnit == TemperatureUnit.Fahrenheit) {
+            R.string.battery_desc_temperature_f
+          } else {
+            R.string.battery_desc_temperature
+          },
+        )
         ReadableInfoRow(
           label = stringResource(R.string.battery_label_temperature),
-          value = batteryInfo.temperatureFormatted ?: stringResource(R.string.value_unavailable),
-          description = stringResource(R.string.battery_desc_temperature),
+          value = formattedTemperature,
+          description = temperatureDescription,
           badge = tempBadge?.first,
           badgeType = tempBadge?.second ?: BadgeType.Neutral,
           onCopied = onValueCopied,

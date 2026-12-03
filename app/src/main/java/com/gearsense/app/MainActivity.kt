@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -42,13 +43,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.R
 import com.gearsense.app.data.DeviceReportGenerator
+import com.gearsense.app.data.SettingsRepository
 import com.gearsense.app.ui.navigation.ROUTE_DASHBOARD
+import com.gearsense.app.ui.navigation.ROUTE_SETTINGS
 import com.gearsense.app.ui.navigation.Screen
 import com.gearsense.app.ui.screens.AboutScreen
 import com.gearsense.app.ui.screens.AndroidScreen
@@ -62,6 +66,7 @@ import com.gearsense.app.ui.screens.DisplayScreen
 import com.gearsense.app.ui.screens.HardwareTestScreen
 import com.gearsense.app.ui.screens.NetworkScreen
 import com.gearsense.app.ui.screens.SensorsScreen
+import com.gearsense.app.ui.screens.SettingsScreen
 import com.gearsense.app.ui.screens.StorageScreen
 import com.gearsense.app.ui.screens.SystemPropsScreen
 import com.gearsense.app.ui.screens.SystemScreen
@@ -73,8 +78,13 @@ class MainActivity : ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
+    val settingsRepository = SettingsRepository.getInstance(applicationContext)
     setContent {
-      GearSenseTheme {
+      val settings by settingsRepository.settings.collectAsStateWithLifecycle()
+      GearSenseTheme(
+        themeMode = settings.themeMode,
+        dynamicColor = settings.dynamicColor,
+      ) {
         GearSenseApp()
       }
     }
@@ -134,18 +144,23 @@ private fun GearSenseApp() {
     contentWindowInsets = WindowInsets.safeDrawing,
     snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     topBar = {
+      val isDashboard = currentRoute == null || currentRoute == ROUTE_DASHBOARD
+      val isSettings = currentRoute == ROUTE_SETTINGS
       TopAppBar(
         title = {
           Text(
-            text = currentScreen?.let { stringResource(it.titleRes) }
-              ?: stringResource(R.string.app_name),
+            text = when {
+              isSettings -> stringResource(R.string.settings_title)
+              currentScreen != null -> stringResource(currentScreen.titleRes)
+              else -> stringResource(R.string.app_name)
+            },
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
           )
         },
         navigationIcon = {
-          if (currentScreen != null) {
+          if (!isDashboard) {
             IconButton(
               onClick = { navController.navigateUp() },
               modifier = Modifier.testTag("top_bar_back_button"),
@@ -158,7 +173,7 @@ private fun GearSenseApp() {
           }
         },
         actions = {
-          if (currentScreen == null) {
+          if (isDashboard) {
             TextButton(
               onClick = handleExportReport,
               enabled = !isExportingReport,
@@ -180,6 +195,20 @@ private fun GearSenseApp() {
               }
               Spacer(modifier = Modifier.width(6.dp))
               Text(text = stringResource(R.string.action_export_report))
+            }
+
+            IconButton(
+              onClick = {
+                navController.navigate(ROUTE_SETTINGS) {
+                  launchSingleTop = true
+                }
+              },
+              modifier = Modifier.testTag("dashboard_settings_button"),
+            ) {
+              Icon(
+                imageVector = Icons.Rounded.Settings,
+                contentDescription = stringResource(R.string.cd_open_settings),
+              )
             }
           }
         },
@@ -206,6 +235,10 @@ private fun GearSenseApp() {
             }
           },
         )
+      }
+
+      composable(route = ROUTE_SETTINGS) {
+        SettingsScreen()
       }
 
       Screen.entries.forEach { screen ->

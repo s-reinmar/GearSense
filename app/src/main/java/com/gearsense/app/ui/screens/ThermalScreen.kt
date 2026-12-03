@@ -31,11 +31,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.R
+import com.gearsense.app.data.SettingsRepository
 import com.gearsense.app.data.SystemThermalLevel
+import com.gearsense.app.data.TemperatureUnit
 import com.gearsense.app.data.ThermalInfo
 import com.gearsense.app.data.ThermalRepository
 import com.gearsense.app.data.ThermalZoneCategory
 import com.gearsense.app.data.ThermalZoneReading
+import com.gearsense.app.data.formatTemperatureForUnit
 import com.gearsense.app.ui.components.BadgeType
 import com.gearsense.app.ui.components.LiveMetricTileGrid
 import com.gearsense.app.ui.components.LiveMetricTileItem
@@ -43,25 +46,56 @@ import com.gearsense.app.ui.components.MetricSectionCard
 import com.gearsense.app.ui.components.ReadableInfoRow
 import com.gearsense.app.ui.components.StatusBadge
 import com.gearsense.app.ui.theme.GearSenseTheme
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+
+data class ThermalUiState(
+  val thermalInfo: ThermalInfo? = null,
+  val temperatureUnit: TemperatureUnit = TemperatureUnit.Celsius,
+)
 
 class ThermalViewModel(
   repository: ThermalRepository,
+  settingsRepository: SettingsRepository,
 ) : ViewModel() {
-  val uiState: StateFlow<ThermalInfo?> = repository
-    .observeThermalInfo(pollIntervalMs = 2_000L)
-    .stateIn(
-      scope = viewModelScope,
-      started = SharingStarted.WhileSubscribed(5_000L),
-      initialValue = null,
+  @OptIn(ExperimentalCoroutinesApi::class)
+  private val thermalInfoFlow = settingsRepository.settings
+    .map { it.refreshInterval.intervalMs }
+    .distinctUntilChanged()
+    .flatMapLatest { intervalMs ->
+      repository.observeThermalInfo(pollIntervalMs = intervalMs)
+    }
+
+  val uiState: StateFlow<ThermalUiState> = combine(
+    thermalInfoFlow,
+    settingsRepository.settings.map { it.temperatureUnit }.distinctUntilChanged(),
+  ) { info, tempUnit ->
+    ThermalUiState(
+      thermalInfo = info,
+      temperatureUnit = tempUnit,
     )
+  }.stateIn(
+    scope = viewModelScope,
+    started = SharingStarted.WhileSubscribed(5_000L),
+    initialValue = ThermalUiState(
+      temperatureUnit = settingsRepository.settings.value.temperatureUnit,
+    ),
+  )
 
   companion object {
     fun factory(context: Context): ViewModelProvider.Factory = viewModelFactory {
       initializer {
-        ThermalViewModel(ThermalRepository(context.applicationContext))
+        val appContext = context.applicationContext
+        ThermalViewModel(
+          repository = ThermalRepository(appContext),
+          settingsRepository = SettingsRepository.getInstance(appContext),
+        )
       }
     }
   }
@@ -76,9 +110,9 @@ fun ThermalScreen(
   val viewModel: ThermalViewModel = viewModel(
     factory = ThermalViewModel.factory(context),
   )
-  val thermalInfo by viewModel.uiState.collectAsStateWithLifecycle()
+  val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-  val current = thermalInfo
+  val current = uiState.thermalInfo
   if (current == null) {
     Box(
       modifier = modifier.fillMaxSize(),
@@ -89,6 +123,7 @@ fun ThermalScreen(
   } else {
     ThermalScreenContent(
       thermalInfo = current,
+      temperatureUnit = uiState.temperatureUnit,
       modifier = modifier,
       onValueCopied = onValueCopied,
     )
@@ -98,6 +133,7 @@ fun ThermalScreen(
 @Composable
 private fun ThermalScreenContent(
   thermalInfo: ThermalInfo,
+  temperatureUnit: TemperatureUnit = TemperatureUnit.Celsius,
   modifier: Modifier = Modifier,
   onValueCopied: ((String) -> Unit)? = null,
 ) {
@@ -163,7 +199,7 @@ private fun ThermalScreenContent(
     LiveMetricTileItem(
       id = zone.id,
       title = zone.displayName,
-      value = zone.temperatureFormatted,
+      value = formatTemperatureForUnit(zone.temperatureCelsius, temperatureUnit),
       subtitle = zone.technicalName,
       progress = normalizedHeat,
       status = tileStatus,

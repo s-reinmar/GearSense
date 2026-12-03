@@ -106,6 +106,7 @@
     <string name="cpu_proc_access_restricted_desc">Polityka bezpieczeństwa SELinux w tej wersji Androida ogranicza szczegółowe pola /proc/cpuinfo.</string>
     <string name="cpu_card_live_freq">Taktowanie rdzeni na żywo</string>
     <string name="cpu_live_badge">LIVE · 1,5 s</string>
+    <string name="cpu_live_badge_interval">LIVE · %1$d s</string>
     <string name="cpu_core_title">Rdzeń %1$d</string>
     <string name="cpu_core_offline">Uśpiony</string>
     <string name="cpu_core_blocked">Ograniczone</string>
@@ -156,6 +157,7 @@
     <string name="battery_label_technology">Technologia</string>
     <string name="battery_label_temperature">Temperatura</string>
     <string name="battery_desc_temperature">Optymalna temperatura pracy ogniwa litowego to 15–38 °C.</string>
+    <string name="battery_desc_temperature_f">Optymalna temperatura pracy ogniwa litowego to 59–100 °F.</string>
     <string name="battery_label_voltage">Napięcie</string>
     <string name="battery_desc_voltage">Bieżące napięcie na zaciskach ogniwa (zwykle 3,5–4,4 V).</string>
     <string name="battery_label_current">Bieżący prąd</string>
@@ -462,4 +464,30 @@
     <string name="hwtest_haptics_available">Dostępna</string>
     <string name="hwtest_haptics_unavailable">Brak silnika</string>
     <string name="hwtest_haptics_unavailable_desc">To urządzenie nie zgłasza sprzętowego silnika wibracji.</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">Ustawienia</string>
+    <string name="cd_open_settings">Otwórz ustawienia</string>
+    <string name="settings_card_appearance">Wygląd i motyw</string>
+    <string name="settings_label_theme">Motyw aplikacji</string>
+    <string name="settings_desc_theme">Tryb AMOLED wykorzystuje czystą czerń (#000000) dla ekranów OLED.</string>
+    <string name="settings_theme_system">Systemowy</string>
+    <string name="settings_theme_light">Jasny</string>
+    <string name="settings_theme_dark">Ciemny</string>
+    <string name="settings_theme_amoled">AMOLED</string>
+    <string name="settings_label_dynamic_color">Dynamiczne kolory (Material You)</string>
+    <string name="settings_desc_dynamic_color">Dopasowuje akcenty kolorystyczne aplikacji do tapety systemu (Android 12+).</string>
+    <string name="settings_desc_dynamic_color_unsupported">Wymaga systemu Android 12 (API 31) lub nowszego.</string>
+    <string name="settings_card_units">Jednostki pomiarowe</string>
+    <string name="settings_label_temp_unit">Jednostka temperatury</string>
+    <string name="settings_desc_temp_unit">Stosowana natychmiast w sekcjach Bateria oraz Termika.</string>
+    <string name="settings_temp_celsius">°C (Celsjusz)</string>
+    <string name="settings_temp_fahrenheit">°F (Fahrenheit)</string>
+    <string name="settings_card_refresh">Odświeżanie na żywo</string>
+    <string name="settings_label_refresh">Interwał odświeżania</string>
+    <string name="settings_desc_refresh">Częstotliwość odczytu danych w sekcji Procesor oraz na wykresach na żywo.</string>
+    <string name="settings_interval_1s">1 s</string>
+    <string name="settings_interval_2s">2 s</string>
+    <string name="settings_interval_5s">5 s</string>
+    <string name="cpu_chart_avg_title_samples">Średnie taktowanie (60 próbek · co %1$d s)</string>
 </resources>

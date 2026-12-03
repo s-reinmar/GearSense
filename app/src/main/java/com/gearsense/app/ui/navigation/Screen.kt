@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.R
 
 const val ROUTE_DASHBOARD = "dashboard"
+const val ROUTE_SETTINGS = "settings"
 
 enum class Screen(
   val route: String,

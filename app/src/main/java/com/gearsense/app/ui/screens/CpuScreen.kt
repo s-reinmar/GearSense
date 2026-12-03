@@ -40,6 +40,8 @@ import com.example.R
 import com.gearsense.app.data.CpuCoreSnapshot
 import com.gearsense.app.data.CpuInfo
 import com.gearsense.app.data.CpuRepository
+import com.gearsense.app.data.RefreshInterval
+import com.gearsense.app.data.SettingsRepository
 import com.gearsense.app.ui.components.BadgeType
 import com.gearsense.app.ui.components.LiveLineChart
 import com.gearsense.app.ui.components.LiveMetricTileGrid
@@ -48,35 +50,47 @@ import com.gearsense.app.ui.components.MetricSectionCard
 import com.gearsense.app.ui.components.ReadableInfoRow
 import com.gearsense.app.ui.components.StatusBadge
 import com.gearsense.app.ui.theme.GearSenseTheme
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 data class CpuUiState(
   val cpuInfo: CpuInfo? = null,
   val avgFreqHistoryMhz: List<Float> = emptyList(),
+  val refreshInterval: RefreshInterval = RefreshInterval.TwoSeconds,
 )
 
 class CpuViewModel(
   repository: CpuRepository,
+  settingsRepository: SettingsRepository,
 ) : ViewModel() {
   private val bufferLock = Any()
   private val avgFreqHistoryBuffer = ArrayDeque<Float>(HISTORY_CAPACITY)
 
-  val uiState: StateFlow<CpuUiState> = repository
-    .observeCpuInfo(intervalMs = 1_000L)
-    .map { info ->
-      val historySnapshot = appendAverageFreqSample(info)
-      CpuUiState(
-        cpuInfo = info,
-        avgFreqHistoryMhz = historySnapshot,
-      )
+  @OptIn(ExperimentalCoroutinesApi::class)
+  val uiState: StateFlow<CpuUiState> = settingsRepository.settings
+    .map { it.refreshInterval }
+    .distinctUntilChanged()
+    .flatMapLatest { interval ->
+      repository.observeCpuInfo(intervalMs = interval.intervalMs).map { info ->
+        val historySnapshot = appendAverageFreqSample(info)
+        CpuUiState(
+          cpuInfo = info,
+          avgFreqHistoryMhz = historySnapshot,
+          refreshInterval = interval,
+        )
+      }
     }
     .stateIn(
       scope = viewModelScope,
       started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 0L),
-      initialValue = CpuUiState(),
+      initialValue = CpuUiState(
+        refreshInterval = settingsRepository.settings.value.refreshInterval,
+      ),
     )
 
   private fun appendAverageFreqSample(info: CpuInfo): List<Float> = synchronized(bufferLock) {
@@ -107,9 +121,12 @@ class CpuViewModel(
   companion object {
     const val HISTORY_CAPACITY = 60
 
-    val Factory: ViewModelProvider.Factory = viewModelFactory {
+    fun factory(context: Context): ViewModelProvider.Factory = viewModelFactory {
       initializer {
-        CpuViewModel(CpuRepository())
+        CpuViewModel(
+          repository = CpuRepository(),
+          settingsRepository = SettingsRepository.getInstance(context.applicationContext),
+        )
       }
     }
   }
@@ -121,7 +138,7 @@ fun CpuScreen(
   onValueCopied: ((String) -> Unit)? = null,
 ) {
   val context = LocalContext.current
-  val viewModel: CpuViewModel = viewModel(factory = CpuViewModel.Factory)
+  val viewModel: CpuViewModel = viewModel(factory = CpuViewModel.factory(context))
   val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
   DisposableEffect(viewModel, context) {
@@ -144,6 +161,7 @@ fun CpuScreen(
     CpuScreenContent(
       cpuInfo = current,
       avgFreqHistoryMhz = uiState.avgFreqHistoryMhz,
+      refreshInterval = uiState.refreshInterval,
       modifier = modifier,
       onValueCopied = onValueCopied,
     )
@@ -160,6 +178,7 @@ private tailrec fun Context.findHostActivity(): Activity? = when (this) {
 private fun CpuScreenContent(
   cpuInfo: CpuInfo,
   avgFreqHistoryMhz: List<Float>,
+  refreshInterval: RefreshInterval = RefreshInterval.TwoSeconds,
   modifier: Modifier = Modifier,
   onValueCopied: ((String) -> Unit)? = null,
 ) {
@@ -270,13 +289,13 @@ private fun CpuScreenContent(
         icon = Icons.Rounded.Speed,
         headerBadge = {
           StatusBadge(
-            text = stringResource(R.string.cpu_live_badge_1s),
+            text = stringResource(R.string.cpu_live_badge_interval, refreshInterval.seconds),
             type = if (cpuInfo.isSysfsFreqReadable) BadgeType.Good else BadgeType.Neutral,
           )
         },
       ) {
         Text(
-          text = stringResource(R.string.cpu_chart_avg_title),
+          text = stringResource(R.string.cpu_chart_avg_title_samples, refreshInterval.seconds),
           style = MaterialTheme.typography.labelLarge,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
           modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 6.dp),
