@@ -126,6 +126,11 @@ class DashboardViewModel(
       }
     }
 
+    map[Screen.HARDWARE_TESTS] = TileLiveSummary(
+      text = context.getString(R.string.hwtest_dashboard_badge),
+      badgeType = BadgeType.Good,
+    )
+
     emit(map)
   }.flowOn(Dispatchers.IO)
 
@@ -194,6 +199,10 @@ class DashboardViewModel(
     started = SharingStarted.WhileSubscribed(5_000L),
     initialValue = mapOf(
       Screen.ANDROID to TileLiveSummary("Android ${Build.VERSION.RELEASE}", BadgeType.Good),
+      Screen.HARDWARE_TESTS to TileLiveSummary(
+        text = context.getString(R.string.hwtest_dashboard_badge),
+        badgeType = BadgeType.Good,
+      ),
     ),
   )
 
@@ -283,7 +292,7 @@ private fun DashboardHeader() {
         color = MaterialTheme.colorScheme.onBackground,
       )
       Text(
-        text = stringResource(R.string.dashboard_header_subtitle),
+        text = stringResource(R.string.dashboard_header_subtitle, Screen.entries.size),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
@@ -303,19 +312,14 @@ private fun CategoryTile(
   summary: TileLiveSummary?,
   onClick: () -> Unit,
 ) {
-  val isAbout = screen == Screen.ABOUT
-  val iconContainerColor =
-    if (isAbout) {
-      MaterialTheme.colorScheme.secondaryContainer
-    } else {
-      MaterialTheme.colorScheme.primaryContainer
-    }
-  val iconTintColor =
-    if (isAbout) {
-      MaterialTheme.colorScheme.onSecondaryContainer
-    } else {
-      MaterialTheme.colorScheme.onPrimaryContainer
-    }
+  val (iconContainerColor, iconTintColor) = when (screen) {
+    Screen.ABOUT ->
+      MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
+    Screen.HARDWARE_TESTS ->
+      MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer
+    else ->
+      MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
+  }
 
   Card(
     onClick = onClick,

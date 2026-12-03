@@ -15,7 +15,7 @@
 
     <!-- Dashboard -->
     <string name="dashboard_header_title">Moduły diagnostyczne</string>
-    <string name="dashboard_header_subtitle">14 kategorii sprzętowych i systemowych</string>
+    <string name="dashboard_header_subtitle">%1$d kategorii diagnostycznych i testów</string>
     <string name="dashboard_badge_offline">Offline</string>
 
     <!-- 14 category titles -->
@@ -32,6 +32,7 @@
     <string name="section_codecs_title">Kodeki</string>
     <string name="section_directories_title">Katalogi i pamięć</string>
     <string name="section_system_files_title">Pliki systemowe</string>
+    <string name="section_hardware_tests_title">Testy sprzętu</string>
     <string name="section_about_title">O programie</string>
 
     <!-- 14 category descriptions -->
@@ -48,6 +49,7 @@
     <string name="section_codecs_desc">Dekodery i enkodery multimediów</string>
     <string name="section_directories_desc">Pamięć wewnętrzna, SD i ścieżki</string>
     <string name="section_system_files_desc">Build, getprop, JVM i środowisko</string>
+    <string name="section_hardware_tests_desc">Piksele, multi-touch, stereo i wibracje</string>
     <string name="section_about_desc">Wersja aplikacji i prywatność</string>
 
     <!-- System screen -->
@@ -416,4 +418,42 @@
     <string name="battery_card_current_history">Historia prądu (mA)</string>
     <string name="cpu_chart_avg_title">Średnie taktowanie (ostatnie 60 s)</string>
     <string name="cpu_live_badge_1s">LIVE · 1 s</string>
+
+    <!-- Hardware tests screen -->
+    <string name="hwtest_dashboard_badge">4 testy</string>
+    <string name="hwtest_card_pixels">Test martwych pikseli (Ekran)</string>
+    <string name="hwtest_pixels_desc">Wyświetla jednolite kolory na pełnym ekranie bez pasków systemowych, aby łatwo wykryć wypalone lub zablokowane piksele.</string>
+    <string name="hwtest_pixels_launch">Uruchom test pełnoekranowy</string>
+    <string name="hwtest_pixels_badge">6 kolorów</string>
+    <string name="hwtest_pixels_hint_title">Test martwych pikseli (%1$d/%2$d: %3$s)</string>
+    <string name="hwtest_pixels_hint_body">Dotknij ekranu, aby przełączyć kolor. Przytrzymaj palec lub użyj przycisku Wstecz, aby wyjść.</string>
+    <string name="hwtest_pixels_exit">Wyjdź</string>
+    <string name="hwtest_color_red">Czerwony</string>
+    <string name="hwtest_color_green">Zielony</string>
+    <string name="hwtest_color_blue">Niebieski</string>
+    <string name="hwtest_color_white">Biały</string>
+    <string name="hwtest_color_black">Czarny</string>
+    <string name="hwtest_color_gray">Szary</string>
+
+    <string name="hwtest_card_multitouch">Test Multi-Touch</string>
+    <string name="hwtest_multitouch_active">Aktywne: %1$d</string>
+    <string name="hwtest_multitouch_max">Maks: %1$d</string>
+    <string name="hwtest_multitouch_prompt">Połóż jednocześnie kilka palców w tym obszarze, aby sprawdzić wielodotyk</string>
+    <string name="hwtest_multitouch_reset">Resetuj</string>
+
+    <string name="hwtest_card_stereo">Test Stereo (Głośniki)</string>
+    <string name="hwtest_stereo_desc">Generuje czysty ton 440 Hz osobno na lewy lub prawy kanał audio przez AudioTrack.</string>
+    <string name="hwtest_stereo_left">Lewy kanał</string>
+    <string name="hwtest_stereo_right">Prawy kanał</string>
+    <string name="hwtest_stereo_badge_idle">440 Hz</string>
+    <string name="hwtest_stereo_badge_left">Gra: Lewy</string>
+    <string name="hwtest_stereo_badge_right">Gra: Prawy</string>
+
+    <string name="hwtest_card_haptics">Test Wibracji (Haptyka)</string>
+    <string name="hwtest_haptics_desc">Sprawdza silnik wibracji krótkim impulsem kliknięcia oraz dłuższym wzorcem (Android 8–15).</string>
+    <string name="hwtest_haptics_click">Krótki impuls (klik)</string>
+    <string name="hwtest_haptics_pattern">Dłuższy wzorzec</string>
+    <string name="hwtest_haptics_available">Dostępna</string>
+    <string name="hwtest_haptics_unavailable">Brak silnika</string>
+    <string name="hwtest_haptics_unavailable_desc">To urządzenie nie zgłasza sprzętowego silnika wibracji.</string>
 </resources>

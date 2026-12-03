@@ -13,6 +13,7 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.PhoneAndroid
+import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Sensors
 import androidx.compose.material.icons.rounded.Thermostat
 import androidx.compose.material.icons.rounded.Wifi
@@ -104,6 +105,12 @@ enum class Screen(
     titleRes = R.string.section_system_files_title,
     icon = Icons.Rounded.Description,
     descriptionRes = R.string.section_system_files_desc,
+  ),
+  HARDWARE_TESTS(
+    route = "hardware_tests",
+    titleRes = R.string.section_hardware_tests_title,
+    icon = Icons.Rounded.Science,
+    descriptionRes = R.string.section_hardware_tests_desc,
   ),
   ABOUT(
     route = "about",

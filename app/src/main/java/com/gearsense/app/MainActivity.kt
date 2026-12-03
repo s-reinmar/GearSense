@@ -59,6 +59,7 @@ import com.gearsense.app.ui.screens.CpuScreen
 import com.gearsense.app.ui.screens.DashboardScreen
 import com.gearsense.app.ui.screens.DevicesScreen
 import com.gearsense.app.ui.screens.DisplayScreen
+import com.gearsense.app.ui.screens.HardwareTestScreen
 import com.gearsense.app.ui.screens.NetworkScreen
 import com.gearsense.app.ui.screens.SensorsScreen
 import com.gearsense.app.ui.screens.StorageScreen
@@ -223,6 +224,7 @@ private fun GearSenseApp() {
             Screen.CODECS -> CodecsScreen(onValueCopied = handleValueCopied)
             Screen.DIRECTORIES -> StorageScreen(onValueCopied = handleValueCopied)
             Screen.SYSTEM_FILES -> SystemPropsScreen(onValueCopied = handleValueCopied)
+            Screen.HARDWARE_TESTS -> HardwareTestScreen()
             Screen.ABOUT -> AboutScreen(onValueCopied = handleValueCopied)
           }
         }
