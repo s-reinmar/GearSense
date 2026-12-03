@@ -1,21 +1,60 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# ==============================================================================
+# GearSense — R8 / ProGuard Release Rules
+# ==============================================================================
+# Applied when isMinifyEnabled = true in release builds.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# ------------------------------------------------------------------------------
+# 1. Clean stack traces for crash diagnostics without leaking local paths
+# ------------------------------------------------------------------------------
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# ------------------------------------------------------------------------------
+# 2. Data models & enums used in Markdown report export and SharedPreferences
+#    Protects DTOs in com.gearsense.app.data from aggressive R8 stripping/renaming
+#    so report generation and persisted enum keys remain stable.
+# ------------------------------------------------------------------------------
+-keep class com.gearsense.app.data.DeviceReportGenerator {
+    public *;
+}
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+-keep class com.gearsense.app.data.** {
+    public <fields>;
+    public <methods>;
+}
+
+-keepclassmembers enum com.gearsense.app.data.** {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
+-keepclassmembers enum com.gearsense.app.ui.navigation.Screen {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
+# ------------------------------------------------------------------------------
+# 3. Reflective access to hidden Android SystemProperties (getprop fallback)
+#    Used safely via Class.forName("android.os.SystemProperties") in
+#    AndroidSystemRepository and SystemPropsRepository.
+# ------------------------------------------------------------------------------
+-dontwarn android.os.SystemProperties
+-keep class android.os.SystemProperties {
+    public static java.lang.String get(java.lang.String);
+    public static java.lang.String get(java.lang.String, java.lang.String);
+}
+
+# Preserve helper methods performing reflection inside system property repositories
+-keepclassmembers class com.gearsense.app.data.SystemPropsRepository {
+    private void readFallbackSafeSystemProperties(...);
+}
+-keepclassmembers class com.gearsense.app.data.AndroidSystemRepository {
+    private java.lang.String readSystemPropertySafely(java.lang.String);
+}
+
+# ------------------------------------------------------------------------------
+# 4. Jetpack ViewModels instantiated via ViewModelProvider.Factory
+# ------------------------------------------------------------------------------
+-keepclassmembers class * extends androidx.lifecycle.ViewModel {
+    <init>(...);
+}
