@@ -38,10 +38,13 @@ import com.example.R
 import com.gearsense.app.ui.navigation.ROUTE_DASHBOARD
 import com.gearsense.app.ui.navigation.Screen
 import com.gearsense.app.ui.screens.AboutScreen
+import com.gearsense.app.ui.screens.BatteryScreen
 import com.gearsense.app.ui.screens.CpuScreen
 import com.gearsense.app.ui.screens.DashboardScreen
+import com.gearsense.app.ui.screens.DisplayScreen
 import com.gearsense.app.ui.screens.PlaceholderScreen
 import com.gearsense.app.ui.screens.SystemScreen
+import com.gearsense.app.ui.screens.ThermalScreen
 import com.gearsense.app.ui.theme.GearSenseTheme
 import kotlinx.coroutines.launch
 
@@ -137,6 +140,9 @@ private fun GearSenseApp() {
           when (screen) {
             Screen.SYSTEM -> SystemScreen(onValueCopied = handleValueCopied)
             Screen.PROCESSOR -> CpuScreen(onValueCopied = handleValueCopied)
+            Screen.DISPLAY -> DisplayScreen(onValueCopied = handleValueCopied)
+            Screen.BATTERY -> BatteryScreen(onValueCopied = handleValueCopied)
+            Screen.THERMAL -> ThermalScreen(onValueCopied = handleValueCopied)
             Screen.ABOUT -> AboutScreen(onValueCopied = handleValueCopied)
             else -> PlaceholderScreen(
               screen = screen,
