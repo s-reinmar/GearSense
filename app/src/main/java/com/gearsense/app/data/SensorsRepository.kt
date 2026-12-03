@@ -33,6 +33,13 @@ data class SensorItemInfo(
   val unit: String,
   val isTriggerOnly: Boolean,
   val liveValueFormatted: String?,
+  val supportsTriAxisChart: Boolean = false,
+)
+
+data class TriAxisSample(
+  val x: Float,
+  val y: Float,
+  val z: Float,
 )
 
 data class SensorsState(
@@ -55,7 +62,29 @@ class SensorsRepository(
     val unit: String,
     val isTriggerOnly: Boolean,
     val shouldListen: Boolean,
+    val supportsTriAxisChart: Boolean,
   )
+
+  private class TriAxisSlot {
+    private var latestX: Float = 0f
+    private var latestY: Float = 0f
+    private var latestZ: Float = 0f
+    private var hasSample: Boolean = false
+
+    @Synchronized
+    fun update(x: Float, y: Float, z: Float) {
+      latestX = x
+      latestY = y
+      latestZ = z
+      hasSample = true
+    }
+
+    @Synchronized
+    fun snapshot(): TriAxisSample? {
+      if (!hasSample) return null
+      return TriAxisSample(x = latestX, y = latestY, z = latestZ)
+    }
+  }
 
   fun readStaticSnapshot(): SensorsState {
     val descriptors = loadDescriptors()
@@ -115,6 +144,56 @@ class SensorsRepository(
     }
   }.flowOn(Dispatchers.Default)
 
+  /**
+   * Streams throttled X/Y/Z readings for a single 3-axis sensor (default ~18 FPS)
+   * and unregisters the [SensorEventListener] immediately when collection stops.
+   */
+  fun observeTriAxisSensor(
+    sensorId: String,
+    throttleIntervalMs: Long = 55L,
+  ): Flow<TriAxisSample> = callbackFlow {
+    val sensorManager = context.getSystemService(SensorManager::class.java)
+    val descriptor = loadDescriptors().firstOrNull { it.id == sensorId }
+    if (sensorManager == null || descriptor == null || !descriptor.supportsTriAxisChart) {
+      awaitClose {}
+      return@callbackFlow
+    }
+
+    val slot = TriAxisSlot()
+    val listener = object : SensorEventListener {
+      override fun onSensorChanged(event: SensorEvent?) {
+        val values = event?.values ?: return
+        if (values.size >= 3) {
+          slot.update(values[0], values[1], values[2])
+        }
+      }
+
+      override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
+    }
+
+    runCatching {
+      sensorManager.registerListener(
+        listener,
+        descriptor.sensor,
+        SensorManager.SENSOR_DELAY_GAME,
+      )
+    }
+
+    val emitterJob = launch {
+      while (isActive) {
+        delay(throttleIntervalMs)
+        slot.snapshot()?.let { sample ->
+          trySend(sample)
+        }
+      }
+    }
+
+    awaitClose {
+      emitterJob.cancel()
+      runCatching { sensorManager.unregisterListener(listener) }
+    }
+  }.flowOn(Dispatchers.Default)
+
   private fun loadDescriptors(): List<SensorDescriptor> {
     val sensorManager = context.getSystemService(SensorManager::class.java) ?: return emptyList()
     val rawSensors = runCatching { sensorManager.getSensorList(Sensor.TYPE_ALL) }
@@ -138,8 +217,21 @@ class SensorsRepository(
         unit = unit,
         isTriggerOnly = isTrigger,
         shouldListen = !isTrigger && !isRestrictedBodySensor,
+        supportsTriAxisChart = !isTrigger && isTriAxisChartSensor(sensor.type),
       )
     }
+  }
+
+  private fun isTriAxisChartSensor(sensorType: Int): Boolean = when (sensorType) {
+    Sensor.TYPE_ACCELEROMETER,
+    Sensor.TYPE_ACCELEROMETER_UNCALIBRATED,
+    Sensor.TYPE_GYROSCOPE,
+    Sensor.TYPE_GYROSCOPE_UNCALIBRATED,
+    Sensor.TYPE_MAGNETIC_FIELD,
+    Sensor.TYPE_MAGNETIC_FIELD_UNCALIBRATED,
+    Sensor.TYPE_GRAVITY,
+    Sensor.TYPE_LINEAR_ACCELERATION -> true
+    else -> false
   }
 
   private fun buildState(
@@ -166,6 +258,7 @@ class SensorsRepository(
         unit = descriptor.unit,
         isTriggerOnly = descriptor.isTriggerOnly,
         liveValueFormatted = formatted,
+        supportsTriAxisChart = descriptor.supportsTriAxisChart,
       )
     }
 

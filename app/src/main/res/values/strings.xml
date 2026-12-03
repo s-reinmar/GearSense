@@ -283,6 +283,11 @@
     <string name="sensors_trigger_value">Wyzwalacz zdarzeniowy</string>
     <string name="sensors_empty_title">Brak czujników</string>
     <string name="sensors_empty_desc">System nie zgłosił żadnych aktywnych czujników w tej kategorii.</string>
+    <string name="sensors_chart_expand_hint">Dotknij, aby otworzyć wykres na żywo (X / Y / Z)</string>
+    <string name="sensors_chart_pause">Pauza</string>
+    <string name="sensors_chart_resume">Wznów</string>
+    <string name="sensors_chart_paused_badge">Pauza</string>
+    <string name="cd_toggle_sensor_chart">Rozwiń lub zwiń wykres 3-osiowy</string>
 
     <!-- Devices screen -->
     <string name="devices_card_gpu">Układ graficzny (GPU)</string>
