@@ -534,19 +534,47 @@ private fun StressControlCard(
         }
       }
 
-      if (isRunning || state.elapsedSeconds > 0) {
-        LinearProgressIndicator(
-          progress = { progress },
-          modifier = Modifier
-            .fillMaxWidth()
-            .height(8.dp)
-            .clip(RoundedCornerShape(999.dp))
-            .testTag("stress_progress_bar"),
-          color = if (isRunning) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary,
-          trackColor = MaterialTheme.colorScheme.surfaceVariant,
-          strokeCap = StrokeCap.Round,
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Row(
+          horizontalArrangement = Arrangement.spacedBy(6.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          Icon(
+            imageVector = Icons.Rounded.Timer,
+            contentDescription = null,
+            tint = if (isRunning) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(18.dp),
+          )
+          Text(
+            text = stringResource(R.string.stress_tile_remaining),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+        }
+        Text(
+          text = "${formatCountdown(state.remainingSeconds)} / ${formatCountdown(state.selectedDuration.totalSeconds)}",
+          style = MaterialTheme.typography.titleMedium,
+          fontWeight = FontWeight.Bold,
+          color = if (isRunning) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+          modifier = Modifier.testTag("stress_control_countdown"),
         )
       }
+
+      LinearProgressIndicator(
+        progress = { progress },
+        modifier = Modifier
+          .fillMaxWidth()
+          .height(8.dp)
+          .clip(RoundedCornerShape(999.dp))
+          .testTag("stress_progress_bar"),
+        color = if (isRunning) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary,
+        trackColor = MaterialTheme.colorScheme.surfaceVariant,
+        strokeCap = StrokeCap.Round,
+      )
 
       Button(
         onClick = onToggleRun,

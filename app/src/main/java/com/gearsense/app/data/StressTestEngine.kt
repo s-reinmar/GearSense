@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 
 enum class StressTestDuration(
   val minutes: Int,
@@ -149,6 +150,7 @@ class StressTestEngine(
     _state.update { current ->
       current.copy(
         selectedDuration = duration,
+        elapsedSeconds = 0,
         remainingSeconds = duration.totalSeconds,
       )
     }
@@ -161,8 +163,9 @@ class StressTestEngine(
 
     val duration = _state.value.selectedDuration
 
-    runJob = scope.launch(Dispatchers.Default) {
-      val initialTelemetry = withContext(Dispatchers.IO) { readTelemetrySnapshot() }
+    // Run countdown timer & telemetry orchestrator on Dispatchers.IO so Dispatchers.Default CPU workers can never starve it
+    runJob = scope.launch(Dispatchers.IO) {
+      val initialTelemetry = readTelemetrySnapshot()
       val preflightSafety = evaluateSafetyKillSwitch(initialTelemetry)
       if (preflightSafety != null) {
         _state.update { current ->
@@ -223,17 +226,18 @@ class StressTestEngine(
 
           val collectedSamples = mutableListOf<StressTestSample>()
           var peakKOps = 0f
-          var lastTickRealtimeMs = SystemClock.elapsedRealtime()
+          val testStartRealtimeMs = SystemClock.elapsedRealtime()
+          var lastTickRealtimeMs = testStartRealtimeMs
           var finalPhase = StressTestPhase.Completed
           var finalSafetyReason: SafetyKillReason? = null
 
           for (second in 1..duration.totalSeconds) {
-            // Wake every 200ms within each 1s window so thermal listener violations stop workers rapidly
-            var sleptMs = 0L
-            while (sleptMs < SAMPLE_INTERVAL_MS && isActive) {
-              val step = minOf(SAFETY_POLL_STEP_MS, SAMPLE_INTERVAL_MS - sleptMs)
-              delay(step)
-              sleptMs += step
+            val targetTickRealtimeMs = testStartRealtimeMs + second * SAMPLE_INTERVAL_MS
+            // Wake every 200ms until the next 1-second boundary so thermal listener violations stop workers rapidly
+            while (isActive) {
+              val remainingStepMs = targetTickRealtimeMs - SystemClock.elapsedRealtime()
+              if (remainingStepMs <= 0L) break
+              delay(minOf(SAFETY_POLL_STEP_MS, remainingStepMs))
               val immediateViolation = asyncThermalViolation.get()
               if (immediateViolation != null) {
                 finalPhase = StressTestPhase.StoppedBySafety
@@ -259,7 +263,7 @@ class StressTestEngine(
               peakKOps = kOpsPerSec
             }
 
-            val telemetry = withContext(Dispatchers.IO) { readTelemetrySnapshot() }
+            val telemetry = readTelemetrySnapshot()
             val sample = StressTestSample(
               elapsedSeconds = second,
               kOpsPerSecond = kOpsPerSec,
@@ -382,6 +386,7 @@ class StressTestEngine(
 
   private suspend fun runDeterministicWorkerLoop(workerIndex: Int) {
     val digest = runCatching { MessageDigest.getInstance("SHA-256") }.getOrNull()
+    var batchCounter = 0
     if (digest != null) {
       val input = ByteArray(64) { i -> ((i * 31 + workerIndex * 17) and 0xFF).toByte() }
       val output = ByteArray(32)
@@ -397,6 +402,11 @@ class StressTestEngine(
           input[63] = (input[63].toInt() xor output[23].toInt()).toByte()
         }
         operationCounter.add(HASH_BATCH_SIZE.toLong())
+        batchCounter++
+        if (batchCounter >= YIELD_EVERY_BATCHES) {
+          batchCounter = 0
+          yield()
+        }
       }
     } else {
       // Deterministic floating-point fallback if SHA-256 provider is unavailable
@@ -408,6 +418,11 @@ class StressTestEngine(
           if (acc < 1.0) acc += 1.6180339
         }
         operationCounter.add(FP_BATCH_SIZE.toLong())
+        batchCounter++
+        if (batchCounter >= YIELD_EVERY_BATCHES) {
+          batchCounter = 0
+          yield()
+        }
       }
     }
   }
@@ -548,6 +563,7 @@ class StressTestEngine(
     private const val SAFETY_POLL_STEP_MS: Long = 200L
     private const val HASH_BATCH_SIZE: Int = 256
     private const val FP_BATCH_SIZE: Int = 1_024
+    private const val YIELD_EVERY_BATCHES: Int = 8
   }
 }
 
